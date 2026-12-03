@@ -1,0 +1,7 @@
+{
+ "_about": "Edit these details to update the contact page. Leave a field empty (\"\") to hide its button. Photos: put an image in assets/team/ and set photo to its path.",
+ "team": [
+  {"name": "Eric Dalton", "title": "Lead Solutions Engineer", "org": "Salesforce", "blurb": "I'll tailor a demo of the missions that matter most to your firm, built around your data.", "email": "", "phone": "", "linkedin": "", "scheduler": "", "photo": ""},
+  {"name": "Grant Stevens", "title": "Regional Vice President (RVP)", "org": "Salesforce", "blurb": "I'll make sure you have the right team, the right plan and an executive sponsor on our side.", "email": "", "phone": "", "linkedin": "", "scheduler": "", "photo": ""}
+ ]
+}

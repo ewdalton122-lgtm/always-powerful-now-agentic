@@ -1,0 +1,98 @@
+{
+ "id": "bridget",
+ "n": 7,
+ "group": "admin",
+ "title": "Reach apps with no API",
+ "pillar": "Agents that work",
+ "minutes": 2,
+ "kind": "concept",
+ "badgeName": "Every system connected",
+ "chrome": "legacy-billing.your-firm.local",
+ "compare": "bridget",
+ "classic": {
+  "statement": "MuleSoft and APIs connect Salesforce to the systems that run your firm.",
+  "measure": {
+   "big": "Manual",
+   "short": "manual entry",
+   "label": "entry for older apps that have no API",
+   "note": "Where APIs exist, MuleSoft remains the backbone."
+  }
+ },
+ "mission": "Watch Bridget, the headless systems integration agent, learn a legacy app, run the task and heal itself when the screen changes.",
+ "steps": [
+  {
+   "html": "learn",
+   "title": "Show Bridget the app once",
+   "body": "Bridget learns any browser-based app in about an hour, even with no API.",
+   "hotspot": {
+    "x": 58.5,
+    "y": 86.5,
+    "w": 21,
+    "h": 7.5
+   }
+  },
+  {
+   "html": "run",
+   "title": "It runs the task, deterministically",
+   "body": "New client in Salesforce? Bridget keys it into the billing system the same way every time.",
+   "hotspot": {
+    "x": 58.5,
+    "y": 86.5,
+    "w": 21,
+    "h": 7.5
+   }
+  },
+  {
+   "html": "heal",
+   "title": "The screen changed? It self-heals.",
+   "body": "A button moved after a vendor update. Bridget adapts instead of breaking.",
+   "hotspot": {
+    "x": 58.5,
+    "y": 86.5,
+    "w": 21,
+    "h": 7.5
+   }
+  }
+ ],
+ "result": {
+  "headline": "Your whole stack, <span class=\"gtext\">finally connected.</span>",
+  "meaning": [
+   "Retire re-keying between CRM, billing, HR and practice systems.",
+   "100% accuracy across three tested workflows, based on Salesforce's own 250 hours of benchmark testing.",
+   "Pair it with <b>MuleSoft MCP Bridge</b> to turn the APIs you do have into governed agent tools."
+  ],
+  "need": [
+   {
+    "name": "Bridget (Regrello)",
+    "status": "ga"
+   },
+   {
+    "name": "Bridget in MuleSoft",
+    "status": "ga"
+   },
+   {
+    "name": "MuleSoft MCP Bridge",
+    "status": "ga"
+   }
+  ],
+  "note": "Illustrative recreation. Availability varies by region and account; ask us about access.",
+  "sources": [
+   {
+    "label": "Bridget, your headless systems integration agent",
+    "url": "https://www.salesforce.com/blog/bridget-systems-integration-agent/"
+   },
+   {
+    "label": "Bridget in MuleSoft",
+    "url": "https://blogs.mulesoft.com/automation/announcing-bridget-in-mulesoft-reach-apps-without-apis/"
+   }
+  ],
+  "both": "Both paths still work. Use whichever fits the moment."
+ },
+ "cmp": {
+  "classic": "assets/compare/bridget_classic.webp",
+  "agentic": "assets/compare/bridget_agentic.webp",
+  "lc": "The classic way: manual entry",
+  "la": "The agentic way: Bridget does it",
+  "illustrative": true
+ }
+}

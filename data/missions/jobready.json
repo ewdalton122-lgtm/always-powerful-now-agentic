@@ -1,0 +1,114 @@
+{
+ "id": "jobready",
+ "n": 8,
+ "group": "service",
+ "title": "Hire a job-ready agent",
+ "pillar": "Agents that work",
+ "minutes": 2,
+ "badgeName": "First agent hired",
+ "chrome": "your-firm.lightning.force.com/agentforce-builder",
+ "compare": "service",
+ "classic": {
+  "statement": "Service Cloud gives client service teams one place to manage every request.",
+  "measure": {
+   "big": "Staffed",
+   "short": "staffed hours",
+   "label": "hours, when a person is available to pick up routine requests",
+   "note": "Agents work alongside your team; people handle what matters most."
+  }
+ },
+ "mission": "Talk to the Client Intake Agent like a prospective client would, live in the builder's test console.",
+ "steps": [
+  {
+   "img": "assets/missions/jobready/01.webp",
+   "title": "Start from a job-ready template",
+   "body": "Service, scheduling, compliance, billing and approvals agents are ready to configure.",
+   "hotspot": {
+    "x": 38,
+    "y": 77.6,
+    "w": 5.6,
+    "h": 3.8
+   }
+  },
+  {
+   "img": "assets/missions/jobready/02.webp",
+   "title": "Test it live, the way a client would",
+   "body": "This is the Client Intake Agent built in mission 6. Ask what the firm offers.",
+   "hotspot": {
+    "x": 23.9,
+    "y": 80.6,
+    "w": 24.4,
+    "h": 8.8
+   },
+   "type": "Hi, I run a 40-person design studio. We need help with tax planning and payroll. What do you offer?"
+  },
+  {
+   "img": "assets/missions/jobready/03.webp",
+   "title": "A grounded, on-brand answer",
+   "body": "It routes to Services Info, and the trace on the right confirms the answer is <b>grounded</b>.",
+   "hotspot": {
+    "x": 23.9,
+    "y": 80.6,
+    "w": 24.4,
+    "h": 8.8
+   },
+   "type": "Yes, let's start an inquiry. I'm Maya Chen from Lumen Design Studio, maya.chen@lumenstudio.example, 415-555-0142. Budget is around 3,000 a month and we'd like to start in January.",
+   "why": "A transparent trace for every conversation."
+  },
+  {
+   "img": "assets/missions/jobready/04.webp",
+   "title": "It qualifies, then confirms before it writes",
+   "body": "It checks for an existing client by email, then confirms the lead details before creating anything.",
+   "hotspot": {
+    "x": 26.8,
+    "y": 59.4,
+    "w": 20.6,
+    "h": 17.4
+   }
+  }
+ ],
+ "result": {
+  "headline": "Client service that <span class=\"gtext\">never clocks out.</span>",
+  "meaning": [
+   "Answer, qualify and book around the clock, with people for what matters.",
+   "<b>Fin</b>, now part of Salesforce, averages a 76% resolution rate across 30,000+ companies.",
+   "<b>Piper</b> qualifies and books inbound leads; customers deploy it in 45 days on average."
+  ],
+  "need": [
+   {
+    "name": "Fin, your customer agent",
+    "status": "ga"
+   },
+   {
+    "name": "Piper, your inbound pipe gen agent",
+    "status": "ga"
+   },
+   {
+    "name": "Agentforce Service Agent",
+    "status": "ga"
+   },
+   {
+    "name": "Hunter, your outbound sales agent",
+    "status": "soon"
+   }
+  ],
+  "note": "The demo shows the Client Intake Agent in a Salesforce demo org; lead creation is wired up per firm.",
+  "sources": [
+   {
+    "label": "Job-ready agents",
+    "url": "https://www.salesforce.com/news/stories/agentforce-job-ready-ai-agents/"
+   },
+   {
+    "label": "Salesforce completes acquisition of Fin",
+    "url": "https://www.salesforce.com/news/press-releases/2026/09/10/salesforce-completes-acquisition-of-fin/"
+   }
+  ],
+  "both": "Both paths still work. Use whichever fits the moment."
+ },
+ "cmp": {
+  "classic": "assets/compare/service_classic.webp",
+  "agentic": "assets/compare/service_agentic.webp",
+  "lc": "The classic way: your team works the case",
+  "la": "The agentic way: intake handled 24/7"
+ }
+}

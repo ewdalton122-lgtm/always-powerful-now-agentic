@@ -1,0 +1,198 @@
+{
+ "id": "setup",
+ "n": 5,
+ "group": "admin",
+ "title": "Change your org by asking",
+ "pillar": "Just ask",
+ "minutes": 2,
+ "badgeName": "Admin superpowers",
+ "chrome": "your-firm.my.salesforce.com/lightning/setup",
+ "compare": "setup",
+ "classic": {
+  "statement": "Setup gives admins complete control over every object, field, rule and layout.",
+  "measure": {
+   "big": "~10",
+   "short": "~10 screens",
+   "label": "screens for a field, its layout and a validation rule the classic way, which still works",
+   "note": "Counted by our team in a Salesforce demo org."
+  }
+ },
+ "mission": "Add a <b>Client Segment</b> field to every account and require it for large clients, just by asking.",
+ "steps": [
+  {
+   "img": "assets/missions/setup/01.webp",
+   "title": "Setup now starts with a question",
+   "body": "Describe what you need in plain English.",
+   "hotspot": {
+    "x": 30.4,
+    "y": 27.8,
+    "w": 55.6,
+    "h": 8.2
+   },
+   "type": "Create a picklist field called Client Segment on Account with the values Enterprise, Growth, and Emerging. Add it to the Account page layout.",
+   "hotLabel": "Type your request"
+  },
+  {
+   "img": "assets/missions/setup/02.webp",
+   "title": "Send it",
+   "body": "That's the whole request.",
+   "hotspot": {
+    "x": 83.4,
+    "y": 32.4,
+    "w": 3.2,
+    "h": 4.6
+   }
+  },
+  {
+   "img": "assets/missions/setup/03.webp",
+   "title": "Agentforce gets to work",
+   "body": "It gathers what it needs from your org.",
+   "hotspot": {
+    "x": 22.2,
+    "y": 81.4,
+    "w": 14.4,
+    "h": 4
+   }
+  },
+  {
+   "img": "assets/missions/setup/04.webp",
+   "title": "It asks what a good admin would ask",
+   "body": "Who should see the new field? Skip for now.",
+   "hotspot": {
+    "x": 23.2,
+    "y": 67.4,
+    "w": 21,
+    "h": 4
+   },
+   "why": "Security stays in your hands. It doesn't open access you didn't ask for."
+  },
+  {
+   "img": "assets/missions/setup/05.webp",
+   "title": "Review the proposal, then approve",
+   "body": "You see exactly what will change. Click <b>Confirm</b>.",
+   "hotspot": {
+    "x": 22.6,
+    "y": 81.4,
+    "w": 5.8,
+    "h": 4.4
+   },
+   "why": "Nothing changes without your approval."
+  },
+  {
+   "img": "assets/missions/setup/06.webp",
+   "title": "Done. Field created and on the layout.",
+   "body": "Now add a rule: require it for big accounts.",
+   "hotspot": {
+    "x": 73.6,
+    "y": 85.4,
+    "w": 25,
+    "h": 8
+   },
+   "type": "Create a validation rule on Account named Require_Client_Segment_For_High_Revenue that requires Client Segment when Annual Revenue is greater than 10 million."
+  },
+  {
+   "img": "assets/missions/setup/07.webp",
+   "title": "Same care for the rule",
+   "body": "It checks permissions again. Skip for now.",
+   "hotspot": {
+    "x": 78.6,
+    "y": 57.2,
+    "w": 16,
+    "h": 4
+   }
+  },
+  {
+   "img": "assets/missions/setup/08.webp",
+   "title": "It drafted the whole rule",
+   "body": "The formula, the error message and the description. Click <b>Confirm</b>.",
+   "hotspot": {
+    "x": 76.4,
+    "y": 65.2,
+    "w": 6.2,
+    "h": 4.4
+   }
+  },
+  {
+   "img": "assets/missions/setup/09.webp",
+   "title": "It catches its own mistake",
+   "body": "Picklists need <code>ISPICKVAL</code>, so Agentforce explains the problem and proposes the fix.",
+   "hotspot": {
+    "x": 74.6,
+    "y": 77.6,
+    "w": 19.8,
+    "h": 4
+   },
+   "why": "It explains in plain language instead of just failing."
+  },
+  {
+   "img": "assets/missions/setup/10.webp",
+   "title": "Review the corrected formula",
+   "body": "Confirm the fixed version.",
+   "hotspot": {
+    "x": 76.4,
+    "y": 70.4,
+    "w": 6.2,
+    "h": 4.4
+   }
+  },
+  {
+   "img": "assets/missions/setup/11.webp",
+   "title": "Rule saved",
+   "body": "Live, with sensible next steps suggested.",
+   "hotspot": {
+    "x": 62,
+    "y": 20,
+    "w": 5.6,
+    "h": 3.6
+   }
+  },
+  {
+   "img": "assets/missions/setup/12.webp",
+   "title": "Every change is on the record",
+   "body": "The Setup Audit Trail logs each change, with an <b>AI Agent</b> column naming the Setup agent.",
+   "hotspot": {
+    "x": 85,
+    "y": 37,
+    "w": 11.6,
+    "h": 8
+   },
+   "why": "Full accountability for compliance teams, partners and clients."
+  }
+ ],
+ "result": {
+  "headline": "A field and a rule, <span class=\"gtext\">just by asking.</span>",
+  "meaning": [
+   "Day-2 changes (a new status, field or rule) happen in minutes, with approvals.",
+   "A small operations team can run Salesforce confidently.",
+   "Setup itself is unchanged: power users can still do it the classic way."
+  ],
+  "need": [
+   {
+    "name": "Setup with Agentforce",
+    "status": "ga"
+   },
+   {
+    "name": "Data 360 enabled (a prerequisite)",
+    "status": "ga"
+   }
+  ],
+  "note": "Setup actions don't consume Agentforce credits. Help and navigation use minimal Data 360 credits.",
+  "sources": [
+   {
+    "label": "Setup with Agentforce is generally available",
+    "url": "https://admin.salesforce.com/blog/2026/setup-with-agentforce-is-generally-available"
+   },
+   {
+    "label": "Salesforce Help: Setup with Agentforce",
+    "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.setup_agentforce_overview.htm&type=5"
+   }
+  ],
+  "both": "Both paths still work. Use whichever fits the moment."
+ },
+ "cmp": {
+  "classic": "assets/compare/setup_classic.webp",
+  "agentic": "assets/compare/setup_agentic.webp",
+  "lc": "The classic way: the field wizard",
+  "la": "The agentic way: just ask"
+ }
+}

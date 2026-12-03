@@ -1,0 +1,110 @@
+{
+ "id": "anywhere",
+ "n": 2,
+ "group": "everyday",
+ "title": "Salesforce wherever you work",
+ "pillar": "Anywhere you work",
+ "minutes": 2,
+ "badgeName": "Anywhere, anytime",
+ "chrome": "your-firm.lightning.force.com",
+ "compare": "deal",
+ "classic": {
+  "statement": "Lightning gives every user a complete, customizable workspace for every record.",
+  "measure": {
+   "big": "~6",
+   "short": "~6 clicks",
+   "label": "clicks to open, edit and save two fields on a deal the classic way",
+   "note": "Counted by our team in a Salesforce demo org."
+  }
+ },
+ "mission": "Update a deal in plain English from the Agentforce panel. Then see where else Salesforce shows up.",
+ "steps": [
+  {
+   "img": "assets/missions/anywhere/01.webp",
+   "title": "Agentforce sits beside your work",
+   "body": "Open the panel from any record and tell it what changed.",
+   "hotspot": {
+    "x": 72.4,
+    "y": 86.2,
+    "w": 25.4,
+    "h": 8.6
+   },
+   "type": "Update this opportunity: move the close date to December 22, 2026 and set the next step to Send revised pricing to Dana."
+  },
+  {
+   "img": "assets/missions/anywhere/02.webp",
+   "title": "It confirms before writing",
+   "body": "You see the exact record and values first. Click <b>Confirm</b>.",
+   "hotspot": {
+    "x": 75.4,
+    "y": 56,
+    "w": 6.2,
+    "h": 4.4
+   }
+  },
+  {
+   "img": "assets/missions/anywhere/03.webp",
+   "title": "Updated",
+   "body": "Next, the same idea outside Salesforce: Slack, ChatGPT, Copilot and your phone.",
+   "hotspot": {
+    "x": 75.4,
+    "y": 65.4,
+    "w": 21.4,
+    "h": 10
+   }
+  }
+ ],
+ "result": {
+  "headline": "Salesforce comes to you, <span class=\"gtext\">with your permissions.</span>",
+  "meaning": [
+   "<b>Slackforce</b>: Salesforce inside Slack, with live dashboards and tools in chat.",
+   "<b>ChatGPTforce</b>: meeting prep, pipeline updates and voice updates from ChatGPT.",
+   "<b>Copilotforce</b>: deal health and meeting prep in Microsoft Copilot, Word and PowerPoint.",
+   "Every surface carries your identity, permissions and governance."
+  ],
+  "need": [
+   {
+    "name": "Slackforce",
+    "status": "ga"
+   },
+   {
+    "name": "ChatGPTforce (Salesforce in ChatGPT)",
+    "status": "ga"
+   },
+   {
+    "name": "Copilotforce (Salesforce in Microsoft Copilot)",
+    "status": "preview"
+   },
+   {
+    "name": "Sales Cloud in Teams",
+    "status": "pilot"
+   },
+   {
+    "name": "Salesforce MCP Server",
+    "status": "soon"
+   }
+  ],
+  "note": "Legal teams: Legora, an AIforce partner, lets lawyers review accounts and update opportunities from inside Legora.",
+  "sources": [
+   {
+    "label": "AIforce",
+    "url": "https://www.salesforce.com/artificial-intelligence/"
+   },
+   {
+    "label": "ChatGPTforce announcement",
+    "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
+   },
+   {
+    "label": "Copilotforce announcement",
+    "url": "https://www.salesforce.com/news/stories/copilotforce-announcement/"
+   }
+  ],
+  "both": "Both paths still work. Use whichever fits the moment."
+ },
+ "cmp": {
+  "classic": "assets/compare/deal_classic.webp",
+  "agentic": "assets/compare/deal_agentic.webp",
+  "lc": "The classic way: the edit form",
+  "la": "The agentic way: say what changed"
+ }
+}

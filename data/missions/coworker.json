@@ -1,0 +1,111 @@
+{
+ "id": "coworker",
+ "n": 1,
+ "group": "everyday",
+ "title": "Meet your AI coworker",
+ "pillar": "Agents that work",
+ "minutes": 2,
+ "badgeName": "Week, planned",
+ "chrome": "your-firm.lightning.force.com/coworker",
+ "compare": "pipeline",
+ "classic": {
+  "statement": "Reports, list views and dashboards give every team a trusted view of their pipeline.",
+  "measure": {
+   "big": "5+",
+   "short": "5+ views",
+   "label": "reports and list views to assemble a weekly plan the classic way",
+   "note": "Counted by our team in a Salesforce demo org."
+  }
+ },
+ "mission": "Ask for a plan for your week across every open deal, plus a drafted follow-up email.",
+ "steps": [
+  {
+   "img": "assets/missions/coworker/01.webp",
+   "title": "Click Ask, anywhere in Salesforce",
+   "body": "Agentforce Coworker can find, catch you up and plan. Ask for a plan.",
+   "hotspot": {
+    "x": 23.9,
+    "y": 48,
+    "w": 55.6,
+    "h": 14.2
+   },
+   "type": "Plan my week: which of my open opportunities need attention, why, and what should I do next on each? Then draft a follow-up email for the biggest one."
+  },
+  {
+   "img": "assets/missions/coworker/02.webp",
+   "title": "It shows its work",
+   "body": "It queries opportunities, tasks, events and accounts, all with your permissions.",
+   "hotspot": {
+    "x": 33,
+    "y": 28.5,
+    "w": 46,
+    "h": 19
+   },
+   "why": "Coworker only sees what you're allowed to see."
+  },
+  {
+   "img": "assets/missions/coworker/03.webp",
+   "title": "A prioritized plan, with reasons",
+   "body": "Past-due close dates, overdue tasks, silent deals, each with a specific next action.",
+   "hotspot": {
+    "x": 32,
+    "y": 51,
+    "w": 56,
+    "h": 11.6
+   }
+  },
+  {
+   "img": "assets/missions/coworker/04.webp",
+   "title": "The email is already drafted",
+   "body": "Grounded in the deal's real history.",
+   "hotspot": {
+    "x": 32.2,
+    "y": 51.2,
+    "w": 55.4,
+    "h": 4.6
+   }
+  },
+  {
+   "img": "assets/missions/coworker/05.webp",
+   "title": "Refine it in plain English",
+   "body": "\"Sign it as Eric Dalton, Lead Solutions Engineer.\" Done.",
+   "hotspot": {
+    "x": 32,
+    "y": 26.4,
+    "w": 26,
+    "h": 4
+   }
+  }
+ ],
+ "result": {
+  "headline": "Monday-morning prep, <span class=\"gtext\">done in a minute.</span>",
+  "meaning": [
+   "Partners and leads get a prioritized week without assembling reports.",
+   "Every recommendation links to the real records behind it.",
+   "Drafts arrive grounded in your client history, ready for your voice."
+  ],
+  "need": [
+   {
+    "name": "Agentforce Coworker",
+    "status": "ga"
+   },
+   {
+    "name": "AI Skills in Coworker",
+    "status": "soon"
+   }
+  ],
+  "sources": [
+   {
+    "label": "Agentforce Coworker",
+    "url": "https://www.salesforce.com/agentforce/coworker/"
+   }
+  ],
+  "both": "Both paths still work. Use whichever fits the moment."
+ },
+ "cmp": {
+  "classic": "assets/compare/pipeline_classic.webp",
+  "agentic": "assets/compare/pipeline_agentic.webp",
+  "lc": "The classic way: your pipeline list view",
+  "la": "The agentic way: a prioritized plan"
+ }
+}

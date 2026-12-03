@@ -1,0 +1,64 @@
+{
+ "id": "voice",
+ "n": 9,
+ "group": "service",
+ "title": "Just say it",
+ "pillar": "Just say it",
+ "minutes": 2,
+ "kind": "voice",
+ "badgeName": "Hands-free",
+ "chrome": "Salesforce mobile app",
+ "compare": "voice",
+ "classic": {
+  "statement": "The Salesforce mobile app has put your CRM in your pocket for years.",
+  "measure": {
+   "big": "Typed",
+   "short": "typed notes",
+   "label": "notes, entered on screen after each visit",
+   "note": "Typing still works; voice is now an option too."
+  }
+ },
+ "mission": "Get briefed before a client visit and dictate your notes after it, without typing a word.",
+ "steps": [],
+ "result": {
+  "headline": "Your voice is <span class=\"gtext\">the new keyboard.</span>",
+  "meaning": [
+   "Advisors, recruiters and consultants capture notes the moment a visit ends.",
+   "Briefings arrive before you walk in, built from the client's full history.",
+   "Office and ops leads triage the day hands-free."
+  ],
+  "need": [
+   {
+    "name": "Agentforce Voice: Field Voice (Salesforce mobile app)",
+    "status": "ga"
+   },
+   {
+    "name": "Voice updates via ChatGPTforce",
+    "status": "ga"
+   },
+   {
+    "name": "Voice in Slackbot",
+    "status": "soon"
+   }
+  ],
+  "note": "This interactive recreation illustrates the Field Voice experience. Ask us for a live device demo.",
+  "sources": [
+   {
+    "label": "Dreamforce 2026 announcements",
+    "url": "https://www.salesforce.com/blog/dreamforce-2026-announcements/"
+   },
+   {
+    "label": "ChatGPTforce announcement",
+    "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
+   }
+  ],
+  "both": "Both paths still work. Use whichever fits the moment."
+ },
+ "cmp": {
+  "classic": "assets/compare/voice_classic.webp",
+  "agentic": "assets/compare/voice_agentic.webp",
+  "lc": "The classic way: type it in later",
+  "la": "The agentic way: just say it",
+  "illustrative": true
+ }
+}

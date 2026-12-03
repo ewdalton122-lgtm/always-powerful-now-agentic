@@ -1,0 +1,64 @@
+{
+ "home": {
+  "classic": "assets/compare/home_classic.webp",
+  "agentic": "assets/compare/home_agentic.webp",
+  "lc": "The classic way: your Seller Home",
+  "la": "The agentic way: ask what needs you today"
+ },
+ "account": {
+  "classic": "assets/compare/account_classic.webp",
+  "agentic": "assets/compare/account_agentic.webp",
+  "lc": "The classic way: every field on the record",
+  "la": "The agentic way: a briefing in one ask"
+ },
+ "pipeline": {
+  "classic": "assets/compare/pipeline_classic.webp",
+  "agentic": "assets/compare/pipeline_agentic.webp",
+  "lc": "The classic way: your pipeline list view",
+  "la": "The agentic way: a prioritized plan"
+ },
+ "setup": {
+  "classic": "assets/compare/setup_classic.webp",
+  "agentic": "assets/compare/setup_agentic.webp",
+  "lc": "The classic way: the field wizard",
+  "la": "The agentic way: just ask"
+ },
+ "agent": {
+  "classic": "assets/compare/agent_classic.webp",
+  "agentic": "assets/compare/agent_agentic.webp",
+  "lc": "The classic way: Flow Builder",
+  "la": "The agentic way: describe your agent"
+ },
+ "deal": {
+  "classic": "assets/compare/deal_classic.webp",
+  "agentic": "assets/compare/deal_agentic.webp",
+  "lc": "The classic way: the edit form",
+  "la": "The agentic way: say what changed"
+ },
+ "service": {
+  "classic": "assets/compare/service_classic.webp",
+  "agentic": "assets/compare/service_agentic.webp",
+  "lc": "The classic way: your team works the case",
+  "la": "The agentic way: intake handled 24/7"
+ },
+ "report": {
+  "classic": "assets/compare/report_classic.webp",
+  "agentic": "assets/compare/report_agentic.webp",
+  "lc": "The classic way: Report Builder",
+  "la": "The agentic way: just ask your data"
+ },
+ "bridget": {
+  "classic": "assets/compare/bridget_classic.webp",
+  "agentic": "assets/compare/bridget_agentic.webp",
+  "lc": "The classic way: manual entry",
+  "la": "The agentic way: Bridget does it",
+  "illustrative": true
+ },
+ "voice": {
+  "classic": "assets/compare/voice_classic.webp",
+  "agentic": "assets/compare/voice_agentic.webp",
+  "lc": "The classic way: type it in later",
+  "la": "The agentic way: just say it",
+  "illustrative": true
+ }
+}

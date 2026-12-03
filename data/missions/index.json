@@ -1,0 +1,138 @@
+{
+ "groups": [
+  {
+   "id": "everyday",
+   "title": "Everyday work",
+   "sub": "For the people who use Salesforce all day: sellers, advisors, partners and leaders."
+  },
+  {
+   "id": "admin",
+   "title": "Admin and build",
+   "sub": "Behind the scenes: settings, automation and integration."
+  },
+  {
+   "id": "service",
+   "title": "Service and the field",
+   "sub": "For client service teams and people on the move."
+  }
+ ],
+ "missions": [
+  {
+   "id": "coworker",
+   "n": 1,
+   "group": "everyday",
+   "title": "Meet your AI coworker",
+   "pillar": "Agents that work",
+   "minutes": 2,
+   "badgeName": "Week, planned",
+   "kind": null,
+   "statement": "Reports, list views and dashboards give every team a trusted view of their pipeline.",
+   "mission": "Ask for a plan for your week across every open deal, plus a drafted follow-up email.",
+   "thumb": "assets/missions/coworker/01.webp"
+  },
+  {
+   "id": "anywhere",
+   "n": 2,
+   "group": "everyday",
+   "title": "Salesforce wherever you work",
+   "pillar": "Anywhere you work",
+   "minutes": 2,
+   "badgeName": "Anywhere, anytime",
+   "kind": null,
+   "statement": "Lightning gives every user a complete, customizable workspace for every record.",
+   "mission": "Update a deal in plain English from the Agentforce panel. Then see where else Salesforce shows up.",
+   "thumb": "assets/missions/anywhere/01.webp"
+  },
+  {
+   "id": "data",
+   "n": 3,
+   "group": "everyday",
+   "title": "One view of every client",
+   "pillar": "Anywhere you work",
+   "minutes": 2,
+   "badgeName": "Client 360",
+   "kind": null,
+   "statement": "Salesforce has long been the system of record for every client relationship.",
+   "mission": "See client data flowing into Data 360, then get a complete meeting briefing in one ask.",
+   "thumb": "assets/missions/data/01.webp"
+  },
+  {
+   "id": "insights",
+   "n": 4,
+   "group": "everyday",
+   "title": "Just ask your data",
+   "pillar": "Just ask",
+   "minutes": 2,
+   "badgeName": "Analyst on call",
+   "kind": null,
+   "statement": "Reports and dashboards give leaders a trusted view of the business.",
+   "mission": "Ask which clients carry the most pipeline and the most open service risk, in one question.",
+   "thumb": "assets/missions/insights/01.webp"
+  },
+  {
+   "id": "setup",
+   "n": 5,
+   "group": "admin",
+   "title": "Change your org by asking",
+   "pillar": "Just ask",
+   "minutes": 2,
+   "badgeName": "Admin superpowers",
+   "kind": null,
+   "statement": "Setup gives admins complete control over every object, field, rule and layout.",
+   "mission": "Add a <b>Client Segment</b> field to every account and require it for large clients, just by asking.",
+   "thumb": "assets/missions/setup/01.webp"
+  },
+  {
+   "id": "agent",
+   "n": 6,
+   "group": "admin",
+   "title": "Build an agent by describing it",
+   "pillar": "Agents that work",
+   "minutes": 3,
+   "badgeName": "Agent architect",
+   "kind": null,
+   "statement": "Flow and Einstein Bots gave teams powerful, rules-based automation.",
+   "mission": "Create a <b>24/7 client intake agent</b> that answers questions, qualifies new inquiries and books consultations.",
+   "thumb": "assets/missions/agent/01.webp"
+  },
+  {
+   "id": "bridget",
+   "n": 7,
+   "group": "admin",
+   "title": "Reach apps with no API",
+   "pillar": "Agents that work",
+   "minutes": 2,
+   "badgeName": "Every system connected",
+   "kind": "concept",
+   "statement": "MuleSoft and APIs connect Salesforce to the systems that run your firm.",
+   "mission": "Watch Bridget, the headless systems integration agent, learn a legacy app, run the task and heal itself when the screen changes.",
+   "thumb": "assets/compare/bridget_agentic.webp"
+  },
+  {
+   "id": "jobready",
+   "n": 8,
+   "group": "service",
+   "title": "Hire a job-ready agent",
+   "pillar": "Agents that work",
+   "minutes": 2,
+   "badgeName": "First agent hired",
+   "kind": null,
+   "statement": "Service Cloud gives client service teams one place to manage every request.",
+   "mission": "Talk to the Client Intake Agent like a prospective client would, live in the builder's test console.",
+   "thumb": "assets/missions/jobready/01.webp"
+  },
+  {
+   "id": "voice",
+   "n": 9,
+   "group": "service",
+   "title": "Just say it",
+   "pillar": "Just say it",
+   "minutes": 2,
+   "badgeName": "Hands-free",
+   "kind": "voice",
+   "statement": "The Salesforce mobile app has put your CRM in your pocket for years.",
+   "mission": "Get briefed before a client visit and dictate your notes after it, without typing a word.",
+   "thumb": "assets/compare/voice_agentic.webp"
+  }
+ ]
+}
