@@ -93,7 +93,7 @@
  "cmp": {
   "classic": "assets/compare/report_classic.webp",
   "agentic": "assets/compare/report_agentic.webp",
-  "lc": "The classic way: Report Builder",
+  "lc": "The classic way: build and run a report",
   "la": "The agentic way: just ask your data"
  }
 }

@@ -105,7 +105,7 @@
  "cmp": {
   "classic": "assets/compare/pipeline_classic.webp",
   "agentic": "assets/compare/pipeline_agentic.webp",
-  "lc": "The classic way: your pipeline list view",
-  "la": "The agentic way: a prioritized plan"
+  "lc": "The classic way: list views, reports, dashboards, records",
+  "la": "The agentic way: one ask, one prioritized plan"
  }
 }

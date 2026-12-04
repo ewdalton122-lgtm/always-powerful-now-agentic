@@ -192,7 +192,7 @@
  "cmp": {
   "classic": "assets/compare/setup_classic.webp",
   "agentic": "assets/compare/setup_agentic.webp",
-  "lc": "The classic way: the field wizard",
+  "lc": "The classic way: the Setup tree and field wizard",
   "la": "The agentic way: just ask"
  }
 }

@@ -59,6 +59,7 @@
 
     const intro = $('.m-intro', root);
     intro.innerHTML = `<div class="m-card dark"><div class="grid-bg"></div>
+      <div class="m-card-nav"><button class="m-backbtn" type="button" data-back>&larr; Back</button><a class="m-allbtn" href="missions.html">All missions</a><button class="m-x" type="button" data-back aria-label="Close and go back">&times;</button></div>
       <span class="kicker">What you've always had</span>
       <blockquote>${M.classic.statement}</blockquote>
       <div class="m-intro-cmp">${cmpHTML(M.cmp)}</div>
@@ -66,6 +67,9 @@
       <div class="m-mission"><span class="kicker">The agentic way: your mission</span><p>${M.mission}</p></div>
       <div class="row"><button class="btn btn-glow m-start" type="button">Start the clock &rarr;</button><span class="small muted">${isVoice ? 'Interactive voice demo' : total + ' steps'} &middot; about ${M.minutes || 2} minutes &middot; drag the slider to compare</span></div></div>`;
     window.SFCompare && window.SFCompare.init(intro);
+    const goBack = () => { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) history.back(); else location.href = 'missions.html'; };
+    intro.querySelectorAll('[data-back]').forEach(b => b.onclick = goBack);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.contains(intro)) goBack(); });
     $('.m-start', intro).onclick = () => { intro.classList.add('out'); setTimeout(() => intro.remove(), 450); start(); };
 
     function start() {
@@ -126,6 +130,7 @@
       const src = (M.result.sources || []).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join(' &middot; ');
       res.hidden = false;
       res.innerHTML = `<div class="m-card dark m-res"><div class="grid-bg"></div><div class="burst" aria-hidden="true"></div>
+        <div class="m-card-nav"><a class="m-backbtn" href="missions.html">&larr; All missions</a><button class="m-x" type="button" data-close aria-label="Close">&times;</button></div>
         <div class="m-badge"><img src="assets/brand/agentforce_icon.png" alt=""><span>Badge earned</span><b>${M.badgeName || M.title}</b></div>
         <h2 class="h2">${M.result.headline}</h2>
         <div class="m-vs">
@@ -146,6 +151,7 @@
         ${src ? `<p class="source mt24">Sources: ${src}</p>` : ''}
         <p class="source">${M.kind ? 'Interactive recreation with fictional data; not a live product screen.' : 'Screens captured in a Salesforce demo org; data is fictional. Steps are condensed for this walkthrough.'}</p></div>`;
       $('.m-replay', res).onclick = () => location.reload();
+      res.querySelector('[data-close]').onclick = () => { res.hidden = true; };
       window.SFCompare && window.SFCompare.init(res);
       window.SFBurst && window.SFBurst($('.burst', res));
     }

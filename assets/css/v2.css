@@ -111,3 +111,12 @@
 .nav .links{gap:2px}.nav .links a{white-space:nowrap;padding:8px 10px;font-size:14.5px}
 @media (max-width:1560px){.nav .brand span{display:none}}
 .m-intro-cmp{max-width:640px;margin:6px auto 16px}
+/* mission overlay navigation */
+.m-card-nav{display:flex;align-items:center;gap:10px;margin:-14px -14px 14px;position:relative;z-index:2}
+.m-backbtn,.m-allbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--glass-line);background:rgba(255,255,255,.06);color:#DCEBFF;border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;text-decoration:none!important}
+.m-backbtn:hover,.m-allbtn:hover{background:rgba(27,150,255,.3);color:#fff}
+.m-x{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-line);background:rgba(255,255,255,.06);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.m-x:hover{background:rgba(27,150,255,.35)}
+.m-overlay{align-items:start}
+.m-card{margin:24px 0}
+@media (max-width:640px){.m-card-nav{margin:-6px -6px 12px}.m-allbtn{display:none}}

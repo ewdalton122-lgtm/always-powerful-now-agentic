@@ -93,7 +93,7 @@
  "cmp": {
   "classic": "assets/compare/account_classic.webp",
   "agentic": "assets/compare/account_agentic.webp",
-  "lc": "The classic way: every field on the record",
+  "lc": "The classic way: every field, every related list",
   "la": "The agentic way: a briefing in one ask"
  }
 }
