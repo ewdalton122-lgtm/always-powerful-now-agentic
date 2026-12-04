@@ -44,7 +44,7 @@
   <div class="sec-head center"><span class="kicker reveal">The two-minute version</span><h2 class="h2 reveal d1">What&rsquo;s new, <span class="gtext">in five ways.</span></h2></div>
   <div class="film-slot reveal d2"><div class="film-box">
     <video id="film-video" controls preload="metadata" poster="assets/film/poster.webp" playsinline muted>
-      <source src="assets/film/intro_master.mp4" type="video/mp4"><track kind="captions" src="assets/film/intro_master.vtt" srclang="en" label="English" default></video>
+      <source src="assets/film/intro_master.mp4" type="video/mp4"><track kind="captions" src="assets/film/intro_master.vtt" srclang="en" label="English"></video>
     <button class="film-sound" type="button" hidden>&#128264; Tap for sound</button>
     <div class="film-mini-bar"><button type="button" data-act="play" aria-label="Play or pause">&#10073;&#10073;</button><button type="button" data-act="expand" aria-label="Back to the film">&#8599;</button><button type="button" data-act="close" aria-label="Close">&#10005;</button></div>
   </div></div>
@@ -93,18 +93,20 @@
       <span class="p-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span class="p-n">5</span><h3 class="h3">Built on trust</h3><p class="muted">Approvals, audit trails, grounded answers and governed access.</p><span class="p-go">Explore &rarr;</span></a></div>
 </div></section>
 
-<section class="dark headless" data-dust="50"><div class="grid-bg"></div><div class="wrap">
-  <div class="hl-grid">
-    <div>
-      <span class="kicker reveal"><span class="ai">AI</span>force</span>
-      <h2 class="h1 reveal d1">Your Salesforce, <span class="gtext">anywhere you work.</span></h2>
-      <p class="lead reveal d2"><span class="ai">AI</span>force is the live interface for Salesforce. Your data, workflows, permissions and governance show up inside the tools your people already use. Agentforce is the agent technology; <span class="ai">AI</span>force is Salesforce showing up anywhere you work.</p>
-      <div class="orb-details reveal d3"><div class="orb-detail" data-k="slack" ><span class="kicker">Slack</span><h3 class="h3">Slackforce <span class="badge ga">Generally available</span></h3><p>Salesforce inside Slack, with interactive Surfaces: live dashboards and tools right in the conversation. Slackbot works as an always-on analyst over Data 360 and Tableau Next.</p></div><div class="orb-detail" data-k="chatgpt" hidden><span class="kicker">ChatGPT</span><h3 class="h3">ChatGPTforce <span class="badge ga">Available now</span></h3><p>The Salesforce in ChatGPT plugin: meeting prep, pipeline questions and voice updates to your records, with Salesforce skills built in.</p></div><div class="orb-detail" data-k="copilot" hidden><span class="kicker">Microsoft Copilot</span><h3 class="h3">Copilotforce <span class="badge preview">Public preview</span></h3><p>Meeting prep, deal health and pipeline plans inside Copilot, Word and PowerPoint. Writebacks need your explicit confirmation.</p></div><div class="orb-detail" data-k="teams" hidden><span class="kicker">Microsoft Teams</span><h3 class="h3">Sales Cloud in Teams <span class="badge pilot">Pilot</span></h3><p>Pipeline views, deal alerts and adaptive-card updates in Teams, alongside Agentforce Coworker.</p></div><div class="orb-detail" data-k="mobile" hidden><span class="kicker">Your phone</span><h3 class="h3">Field Voice <span class="badge ga">Generally available</span></h3><p>Agentforce Voice in the Salesforce mobile app: spoken briefings before a visit, dictated notes after.</p></div><div class="orb-detail" data-k="partners" hidden><span class="kicker">Partner apps</span><h3 class="h3"><span class="ai">AI</span>force partners <span class="badge preview">Varies by partner</span></h3><p>Partner apps powered by the Salesforce MCP Server. Legora (legal AI), Gamma, Lovable and more bring your Salesforce context into their tools.</p></div><div class="orb-detail" data-k="legacy" hidden><span class="kicker">Apps with no API</span><h3 class="h3">Bridget <span class="badge ga">GA, limited availability</span></h3><p>Bridget, the headless systems integration agent, learns browser-based apps and does the re-keying, deterministically and self-healing.</p></div></div>
-      <a class="btn btn-ghost mt24" href="mission.html?id=anywhere">Play the mission &rarr;</a>
-    </div>
-    <div class="orbit reveal d2"><div class="orb-ring"></div><div class="orb-ring r2"></div>
-      <div class="orb-core"><img src="assets/brand/sf_logo.png" alt="Salesforce"><span>Your data, permissions and trust</span></div><button class="orb-node" style="--i:0;--n:7" data-k="slack" type="button"><b>Slack</b><span class="badge ga">Generally available</span></button><button class="orb-node" style="--i:1;--n:7" data-k="chatgpt" type="button"><b>ChatGPT</b><span class="badge ga">Available now</span></button><button class="orb-node" style="--i:2;--n:7" data-k="copilot" type="button"><b>Microsoft Copilot</b><span class="badge preview">Public preview</span></button><button class="orb-node" style="--i:3;--n:7" data-k="teams" type="button"><b>Microsoft Teams</b><span class="badge pilot">Pilot</span></button><button class="orb-node" style="--i:4;--n:7" data-k="mobile" type="button"><b>Your phone</b><span class="badge ga">Generally available</span></button><button class="orb-node" style="--i:5;--n:7" data-k="partners" type="button"><b>Partner apps</b><span class="badge preview">Varies by partner</span></button><button class="orb-node" style="--i:6;--n:7" data-k="legacy" type="button"><b>Apps with no API</b><span class="badge ga">GA, limited availability</span></button></div>
-  </div>
+<section class="dark arch-sec" id="architecture" data-dust="50"><div class="grid-bg"></div><div class="wrap" style="position:relative">
+  <div class="sec-head center"><span class="kicker reveal">The foundation</span><h2 class="h1 reveal d1">The Agentic Enterprise, <span class="gtext">layer by layer.</span></h2>
+    <p class="lead reveal d2" style="margin:0 auto">Four layers that work together, with trust underneath. Click a layer, or let us walk you through it.</p></div>
+  <div class="reveal d2" data-arch></div>
+  <p class="arch-close reveal">It&rsquo;s not rip-and-replace. The architecture is open at every layer: it connects to your existing project, financial and practice systems. You&rsquo;re building on top of what already works.</p>
+</div></section>
+
+<section class="dark talk-sec" id="talk-to-it" data-dust="40"><div class="grid-bg"></div><div class="wrap" style="position:relative">
+  <div class="sec-head"><span class="kicker reveal"><span class="ai">AI</span>force</span>
+    <h2 class="h1 reveal d1">Easy to use? <span class="gtext">Nothing&rsquo;s easier than a conversation.</span></h2>
+    <p class="lead reveal d2">Simpler tools have long won on ease of use. Now the easiest interface there is, a conversation with the AI assistant your team already uses, sits on top of the most complete CRM platform. It&rsquo;s grounded in your Salesforce data, with your permissions intact, and builds polished work for you.</p></div>
+  <div class="talk-pts reveal"><div><b>Grounded</b><p>Answers come from your real records and show their sources.</p></div><div><b>Beautiful artifacts</b><p>Briefs, charts and one-pagers, ready to share in seconds.</p></div><div><b>Writes back, safely</b><p>Updates Salesforce only after you confirm, with your permissions.</p></div></div>
+  <div class="reveal d1" data-talk></div>
+  <div class="row mt24"><a class="btn btn-ghost" href="mission.html?id=anywhere">Play the mission &rarr;</a><a class="btn btn-ghost" href="#architecture">See where it fits in the architecture</a></div>
 </div></section>
 
 <section class="bright voice-teaser"><div class="wrap vt-grid">
@@ -184,4 +186,6 @@
 <script src="assets/js/compare.js"></script>
 <script src="assets/js/home.js"></script>
 <script src="assets/js/film.js"></script>
+<script src="assets/js/arch.js"></script>
+<script src="assets/js/talk.js"></script>
 </body></html>

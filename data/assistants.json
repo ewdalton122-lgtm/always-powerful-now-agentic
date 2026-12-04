@@ -1,0 +1,9 @@
+{
+ "_about": "AI assistants shown in the 'Just talk to it' demo. Edit names, products and status (ga | preview | beta | pilot | soon). Add or reorder entries freely.",
+ "assistants": [
+  {"id": "chatgpt", "name": "ChatGPT", "product": "ChatGPTforce", "status": "ga", "statusLabel": "Available now"},
+  {"id": "copilot", "name": "Microsoft Copilot", "product": "Copilotforce", "status": "preview", "statusLabel": "Public preview"},
+  {"id": "slack", "name": "Slack", "product": "Slackforce", "status": "ga", "statusLabel": "Generally available"},
+  {"id": "partner", "name": "Your AI assistant", "product": "AIforce partner plugins", "status": "beta", "statusLabel": "Beta, varies by partner"}
+ ]
+}
