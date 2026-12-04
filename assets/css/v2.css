@@ -124,10 +124,10 @@
 /* ===== Agentic Enterprise Architecture (3D glass) ===== */
 .arch-sec .sec-head{margin-bottom:10px}
 .ag-stage{display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:10px;position:relative}
-.ag-3d{perspective:1900px;height:640px;position:relative;margin-top:30px}
-.ag-stack{position:absolute;left:46%;top:50%;width:540px;height:300px;transform-style:preserve-3d;transform:translate(-50%,-2%) rotateX(58deg) rotateZ(-38deg)}
+.ag-3d{perspective:2000px;height:760px;position:relative;margin-top:20px}
+.ag-stack{position:absolute;left:46%;top:50%;width:540px;height:300px;transform-style:preserve-3d;transform:translate(-50%,8%) rotateX(58deg) rotateZ(-38deg)}
 .ag-plane{position:absolute;inset:0;border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transform:translateZ(calc((var(--i) + 1) * 46px));transition:transform .9s var(--ease),opacity .4s;font:inherit;color:#fff}
-.exploded .ag-plane{transform:translateZ(calc((var(--i) + 1) * 92px))}
+.exploded .ag-plane{transform:translateZ(calc((var(--i) + 1) * 128px))}
 .exploded .ag-plane.trust{transform:translateZ(-14px)}
 .ag-face{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 26px;overflow:hidden;
   background:linear-gradient(135deg,var(--c1),var(--c2));border:1.5px solid var(--cb);box-shadow:0 0 50px var(--cg),inset 0 0 70px rgba(255,255,255,.08)}
@@ -142,7 +142,7 @@
 .ag-plane.trust .ag-face{--c1:rgba(2,8,24,.65);--c2:rgba(11,26,58,.65);--cb:rgba(127,211,255,.35);--cg:rgba(0,0,0,.4);border-style:dashed}
 .ag-plane.trust .ag-face b{font-size:20px;color:#9CDCFF}
 .ag-plane:hover .ag-face,.ag-plane.hov .ag-face,.ag-plane.on .ag-face{box-shadow:0 0 90px var(--cg),0 0 0 2px #fff inset;border-color:#fff}
-.exploded .ag-plane.on{transform:translateZ(calc((var(--i) + 1) * 92px + 30px))}
+.exploded .ag-plane.on{transform:translateZ(calc((var(--i) + 1) * 128px + 34px))}
 .has-sel .ag-plane:not(.on):not(.trust){opacity:.55}
 .ag-lbls{display:flex;flex-direction:column;gap:14px}
 .ag-lbl{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;cursor:pointer;text-align:left;font:inherit;padding:8px 10px;border-radius:14px;transition:background .2s}
@@ -225,3 +225,18 @@
 .tk-chat .chip{background:#EEF4FB;color:#2A3756;border-color:#DCE2EC}
 .tk-chat .badge.ga{background:#E6F5EA;color:#2E844A}.tk-chat .badge.preview{background:#E8F1FF;color:#0B5CAB}
 .tk-chat .badge.beta{background:#F0EAFE;color:#8A5CF6}.tk-chat .badge.pilot,.tk-chat .badge.soon{background:#FFF3DF;color:#B86E00}
+/* logos on glass */
+.ag-face{justify-content:space-between}
+.ag-logos{position:relative;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;max-width:92%}
+.ag-logos img{height:28px;width:auto;max-width:120px;opacity:.92;filter:drop-shadow(0 0 8px rgba(127,211,255,.55))}
+.ag-plane.trust .ag-logos img{height:22px;opacity:.75}
+.ag-plane.on .ag-logos img,.ag-plane:hover .ag-logos img{opacity:1;filter:drop-shadow(0 0 12px rgba(255,255,255,.75))}
+.ag-face b{margin-top:auto}
+.ag-plogos{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin:12px 0 10px}
+.ag-plogos img{height:24px;width:auto;max-width:130px;opacity:.9}
+@media (max-width:980px){.ag-logos{gap:8px 10px}.ag-logos img{height:15px;max-width:64px}}
+
+.has-sel .ag-plane:not(.on) .ag-logos img{opacity:.22;filter:none}
+.has-sel .ag-plane:not(.on) .ag-face b,.has-sel .ag-plane:not(.on) .ag-face em{opacity:.55}
+.ag-plane.on .ag-logos img{height:32px}
+.has-sel .ag-plane.trust:not(.on) .ag-logos img{opacity:.18}
