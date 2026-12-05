@@ -29,7 +29,8 @@
     "w": 55.6,
     "h": 14.2
    },
-   "type": "Plan my week: which of my open opportunities need attention, why, and what should I do next on each? Then draft a follow-up email for the biggest one."
+   "type": "Plan my week: which of my open opportunities need attention, why, and what should I do next on each? Then draft a follow-up email for the biggest one.",
+   "af": "On it. I’m checking your open opportunities, tasks, events and accounts, using only what you can see."
   },
   {
    "img": "assets/missions/coworker/02.webp",
@@ -41,7 +42,9 @@
     "w": 46,
     "h": 19
    },
-   "why": "Coworker only sees what you're allowed to see."
+   "why": "Coworker only sees what you're allowed to see.",
+   "you": "Show me what you found.",
+   "af": "Here’s your week, ranked by urgency. Past-due close dates, overdue tasks and quiet deals each get a specific next step."
   },
   {
    "img": "assets/missions/coworker/03.webp",
@@ -52,7 +55,10 @@
     "y": 51,
     "w": 56,
     "h": 11.6
-   }
+   },
+   "you": "Draft the email for the biggest one.",
+   "af": "Drafted, and grounded in the deal’s real history. Want any changes?",
+   "ok": "Email drafted"
   },
   {
    "img": "assets/missions/coworker/04.webp",
@@ -63,7 +69,10 @@
     "y": 51.2,
     "w": 55.4,
     "h": 4.6
-   }
+   },
+   "you": "Sign it as Eric Dalton, Lead Solutions Engineer.",
+   "af": "Done. It’s signed as Eric Dalton, Lead Solutions Engineer.",
+   "ok": "Signature updated"
   },
   {
    "img": "assets/missions/coworker/05.webp",
@@ -74,7 +83,10 @@
     "y": 26.4,
     "w": 26,
     "h": 4
-   }
+   },
+   "you": "Perfect. Save it as a draft.",
+   "af": "Saved to your drafts and linked to the opportunity. Anything else for this week?",
+   "ok": "Saved and linked"
   }
  ],
  "result": {
@@ -107,5 +119,6 @@
   "agentic": "assets/compare/pipeline_agentic.webp",
   "lc": "The classic way: list views, reports, dashboards, records",
   "la": "The agentic way: one ask, one prioritized plan"
- }
+ },
+ "hello": "Hi Eric. I can find records, catch you up, or plan your week. What do you need?"
 }

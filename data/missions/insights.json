@@ -28,7 +28,9 @@
     "y": 49.4,
     "w": 54.6,
     "h": 4
-   }
+   },
+   "you": "Rank my accounts by open pipeline, with open cases and a risk flag.",
+   "af": "Here it is: pipeline by account, with open cases and a risk flag layered in. One account stands out."
   },
   {
    "img": "assets/missions/insights/02.webp",
@@ -39,7 +41,9 @@
     "y": 21.8,
     "w": 55.6,
     "h": 4.4
-   }
+   },
+   "you": "Which one?",
+   "af": "One account carries $2.4M in pipeline and four open cases. That’s where your risk is concentrated."
   },
   {
    "img": "assets/missions/insights/03.webp",
@@ -50,7 +54,10 @@
     "y": 46,
     "w": 55.6,
     "h": 7.6
-   }
+   },
+   "you": "Where should I focus?",
+   "af": "Start there. Clear the open cases before the renewal conversation. I’ve linked every record I used.",
+   "ok": "Answer sourced from 2 objects"
   }
  ],
  "result": {
@@ -95,5 +102,6 @@
   "agentic": "assets/compare/report_agentic.webp",
   "lc": "The classic way: build and run a report",
   "la": "The agentic way: just ask your data"
- }
+ },
+ "hello": "Ask me anything about your pipeline and cases."
 }

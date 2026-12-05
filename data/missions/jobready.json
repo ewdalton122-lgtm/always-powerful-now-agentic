@@ -28,7 +28,9 @@
     "y": 77.6,
     "w": 5.6,
     "h": 3.8
-   }
+   },
+   "you": "Let’s test the Client Intake Agent.",
+   "af": "Opening a live test conversation. Ask it something a client would."
   },
   {
    "img": "assets/missions/jobready/02.webp",
@@ -40,7 +42,8 @@
     "w": 24.4,
     "h": 8.8
    },
-   "type": "Hi, I run a 40-person design studio. We need help with tax planning and payroll. What do you offer?"
+   "type": "Hi, I run a 40-person design studio. We need help with tax planning and payroll. What do you offer?",
+   "af": "It routed to Services Info, and the trace confirms the answer is grounded in your content."
   },
   {
    "img": "assets/missions/jobready/03.webp",
@@ -53,7 +56,8 @@
     "h": 8.8
    },
    "type": "Yes, let's start an inquiry. I'm Maya Chen from Lumen Design Studio, maya.chen@lumenstudio.example, 415-555-0142. Budget is around 3,000 a month and we'd like to start in January.",
-   "why": "A transparent trace for every conversation."
+   "why": "A transparent trace for every conversation.",
+   "af": "It checked for an existing client by email, then asked to confirm the details before creating anything."
   },
   {
    "img": "assets/missions/jobready/04.webp",
@@ -64,7 +68,10 @@
     "y": 59.4,
     "w": 20.6,
     "h": 17.4
-   }
+   },
+   "you": "Confirm the details.",
+   "af": "Confirmed. Nothing is written until the client says yes.",
+   "ok": "Lead qualified"
   }
  ],
  "result": {
@@ -110,5 +117,6 @@
   "agentic": "assets/compare/service_agentic.webp",
   "lc": "The classic way: your team works the case",
   "la": "The agentic way: intake handled 24/7"
- }
+ },
+ "hello": "Job-ready agents are ready to configure: service, scheduling, compliance, billing and approvals."
 }

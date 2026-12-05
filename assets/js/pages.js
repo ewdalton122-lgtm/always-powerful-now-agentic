@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
     trust: 'How do permissions, grounding and the audit trail work for our client data?'
   };
   async function plan() {
-    const idx = await fetch('data/missions/index.json').then(r => r.json());
+    const idx = await fetch('data/missions/index.json', { cache: 'no-cache' }).then(r => r.json());
     const ids = [...new Set([...BY_PAIN[A.pain], BY_ROLE[A.role], BY_WHERE[A.where]])].slice(0, 4);
     const ms = ids.map(id => idx.missions.find(m => m.id === id)).filter(Boolean);
     document.getElementById('plan-title').innerHTML = `For a ${ROLE[A.role]} in <span class="btext">${FIRM[A.firm]}</span>`;

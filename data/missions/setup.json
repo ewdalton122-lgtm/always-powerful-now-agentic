@@ -41,7 +41,8 @@
     "y": 32.4,
     "w": 3.2,
     "h": 4.6
-   }
+   },
+   "af": "Got it: a picklist on Account with three values, added to the page layout. Let me look at Account first."
   },
   {
    "img": "assets/missions/setup/03.webp",
@@ -52,7 +53,8 @@
     "y": 81.4,
     "w": 14.4,
     "h": 4
-   }
+   },
+   "af": "Before I build it: who should be able to see the new field? I can set field-level security now, or skip it."
   },
   {
    "img": "assets/missions/setup/04.webp",
@@ -64,7 +66,9 @@
     "w": 21,
     "h": 4
    },
-   "why": "Security stays in your hands. It doesn't open access you didn't ask for."
+   "why": "Security stays in your hands. It doesn't open access you didn't ask for.",
+   "you": "Skip for now.",
+   "af": "Here’s my proposal: Client Segment (Picklist) with Enterprise, Growth and Emerging, added to the Account layout. Confirm?"
   },
   {
    "img": "assets/missions/setup/05.webp",
@@ -76,7 +80,10 @@
     "w": 5.8,
     "h": 4.4
    },
-   "why": "Nothing changes without your approval."
+   "why": "Nothing changes without your approval.",
+   "you": "Confirm.",
+   "af": "Done. The field is created and on the Account page layout. What’s next?",
+   "ok": "Field created"
   },
   {
    "img": "assets/missions/setup/06.webp",
@@ -88,7 +95,8 @@
     "w": 25,
     "h": 8
    },
-   "type": "Create a validation rule on Account named Require_Client_Segment_For_High_Revenue that requires Client Segment when Annual Revenue is greater than 10 million."
+   "type": "Create a validation rule on Account named Require_Client_Segment_For_High_Revenue that requires Client Segment when Annual Revenue is greater than 10 million.",
+   "af": "Same care for the rule: who should see the field this rule checks? I can set that now, or skip."
   },
   {
    "img": "assets/missions/setup/07.webp",
@@ -99,7 +107,9 @@
     "y": 57.2,
     "w": 16,
     "h": 4
-   }
+   },
+   "you": "Skip for now.",
+   "af": "I drafted the whole rule: the formula, the error message and a description. Confirm?"
   },
   {
    "img": "assets/missions/setup/08.webp",
@@ -110,7 +120,9 @@
     "y": 65.2,
     "w": 6.2,
     "h": 4.4
-   }
+   },
+   "you": "Confirm.",
+   "af": "That didn’t save. Picklist fields need ISPICKVAL, not ISBLANK. Here’s why, and the fix I’d make."
   },
   {
    "img": "assets/missions/setup/09.webp",
@@ -122,7 +134,9 @@
     "w": 19.8,
     "h": 4
    },
-   "why": "It explains in plain language instead of just failing."
+   "why": "It explains in plain language instead of just failing.",
+   "you": "Fix it.",
+   "af": "Here’s the corrected formula. Confirm the fixed version?"
   },
   {
    "img": "assets/missions/setup/10.webp",
@@ -133,7 +147,10 @@
     "y": 70.4,
     "w": 6.2,
     "h": 4.4
-   }
+   },
+   "you": "Confirm.",
+   "af": "Rule saved and live. I can test it on a sample record or add help text next.",
+   "ok": "Validation rule saved"
   },
   {
    "img": "assets/missions/setup/11.webp",
@@ -144,7 +161,9 @@
     "y": 20,
     "w": 5.6,
     "h": 3.6
-   }
+   },
+   "you": "Show me what changed.",
+   "af": "Every change is in the Setup Audit Trail. The AI Agent column names me, the Setup agent, on each one."
   },
   {
    "img": "assets/missions/setup/12.webp",
@@ -156,7 +175,9 @@
     "w": 11.6,
     "h": 8
    },
-   "why": "Full accountability for compliance teams, partners and clients."
+   "why": "Full accountability for compliance teams, partners and clients.",
+   "af": "That’s it: two changes, both reviewed and approved by you, both on the record.",
+   "ok": "Logged in Setup Audit Trail"
   }
  ],
  "result": {
@@ -194,5 +215,6 @@
   "agentic": "assets/compare/setup_agentic.webp",
   "lc": "The classic way: the Setup tree and field wizard",
   "la": "The agentic way: just ask"
- }
+ },
+ "hello": "Hi Eric. Tell me what you want to change in your org."
 }

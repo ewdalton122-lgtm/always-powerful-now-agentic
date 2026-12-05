@@ -13,8 +13,8 @@
     let M, index;
     try {
       [M, index] = await Promise.all([
-        fetch(`data/missions/${id}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }),
-        fetch('data/missions/index.json').then(r => r.json())]);
+        fetch(`data/missions/${id}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); }),
+        fetch('data/missions/index.json', { cache: 'no-cache' }).then(r => r.json())]);
     } catch (e) { root.innerHTML = '<div class="m-error wrap">We couldn\'t find that mission. <a href="missions.html">See all missions</a></div>'; return; }
     document.title = `${M.title} | Always powerful. Now agentic.`;
     render(root, M, index);
@@ -38,14 +38,18 @@
         </div></div><div class="m-bar"><i style="width:0%"></i></div></div>
       <div class="m-stage-wrap"><div class="m-stage">
         <div class="m-browser"><div class="m-chrome"><span></span><span></span><span></span><em>${M.chrome || 'your-firm.my.salesforce.com'}</em></div>
-          <div class="m-screen"><div class="m-zoom"><img class="m-img" alt=""><div class="m-html" hidden></div><div class="m-hot" role="button" tabindex="0" aria-label="Next step"><i></i></div><div class="m-typed" hidden></div></div></div></div>
-        <aside class="m-guide" aria-live="polite">
+          <div class="m-screen"><div class="m-zoom"><img class="m-img" alt=""><div class="m-html" hidden></div><div class="m-hot" role="button" tabindex="0" aria-label="Next step"><i></i></div><div class="m-typed" hidden></div><span class="m-cur" hidden><svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 9.5-6.6 1.4L16 21l-3 1.4-3.6-8L4 18z" fill="#0B1A3A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
+            <div class="m-work" aria-hidden="true"><span class="m-work-bar"></span><span class="m-work-pill"><img src="assets/brand/agentforce_icon.png" alt="">Agentforce is working<i></i><i></i><i></i></span></div><div class="m-toasts" aria-live="polite"></div></div></div>
+        <aside class="m-guide m-chat">
           <div class="m-guide-head"><img src="assets/brand/astro.png" alt="Astro" class="m-astro"><div><span class="kicker">Step <b class="sn">1</b> of ${total}</span><h3 class="m-step-title"></h3></div></div>
           <p class="m-step-body"></p><div class="m-why"></div>
+          <div class="m-convo" aria-live="polite"><div class="mc-lbl">Your conversation with Agentforce</div></div>
           <div class="m-guide-foot"><button class="btn btn-outline btn-sm m-prev" type="button">Back</button><button class="btn btn-primary btn-sm m-next" type="button">Do it for me</button></div>
         </aside></div></div>
       <div class="m-overlay m-intro"></div><div class="m-overlay m-result" hidden></div>`;
 
+    const convo = $('.m-convo', root), work = $('.m-work', root), toasts = $('.m-toasts', root), cur = $('.m-cur', root);
+    let busy = false; const W = ms => new Promise(r => setTimeout(r, ms));
     const img = $('.m-img', root), hot = $('.m-hot', root), typed = $('.m-typed', root), zoom = $('.m-zoom', root), htmlBox = $('.m-html', root), bar = $('.m-bar i', root);
     M.steps.forEach(s => { if (s.img) { const i = new Image(); i.src = s.img; } });
 
@@ -76,6 +80,7 @@
       t0 = performance.now(); timer = setInterval(tick, 250);
       if (isVoice) { window.SFVoice.mount($('#vscene', root), { click: () => clicks++, progress: p => bar.style.width = (p * 100) + '%', done: () => setTimeout(finish, 1200) }); return; }
       go(0);
+      if (M.hello) { busy = true; setTimeout(async () => { const th = thinking(); await W(650); th.remove(); await streamAF(M.hello); busy = false; }, 450); }
     }
     function tick() { elapsed = (performance.now() - t0) / 1000; $('.clk.now .t', root).textContent = fmt(elapsed); }
 
@@ -94,8 +99,9 @@
       const apply = () => {
         if (s.html) { img.hidden = true; htmlBox.hidden = false; htmlBox.innerHTML = window.SFConcept[s.html](); }
         else { img.hidden = false; htmlBox.hidden = true; htmlBox.innerHTML = ''; img.src = s.img; img.alt = s.alt || s.title.replace(/<[^>]+>/g, ''); }
-        img.classList.remove('swap'); zoom.style.transform = 'none';
-        placeHot(s); typed.textContent = ''; typed.hidden = true;
+        img.classList.remove('swap'); zoom.classList.remove('kb'); zoom.style.transform = 'none';
+        placeHot(s); typed.textContent = ''; typed.hidden = true; glide(s.hotspot);
+        if (s.hotspot) { zoom.style.transformOrigin = `${s.hotspot.x + s.hotspot.w / 2}% ${s.hotspot.y + s.hotspot.h / 2}%`; requestAnimationFrame(() => requestAnimationFrame(() => zoom.classList.add('kb'))); }
       };
       setTimeout(apply, 180);
     }
@@ -105,20 +111,39 @@
       hot.classList.remove('pulse'); void hot.offsetWidth; hot.classList.add('pulse');
       hot.setAttribute('aria-label', s.hotLabel || 'Click here to continue');
     }
-    function act() {
-      const s = M.steps[step]; if (!s) return; clicks++;
-      if (s.type && typed.hidden) {
-        const h = s.hotspot; typed.hidden = false; hot.hidden = true;
-        Object.assign(typed.style, { left: (h.x + 0.6) + '%', top: (h.y + 0.6) + '%', width: (h.w - 1.2) + '%' });
-        let k = 0; typing = setInterval(() => { typed.textContent = s.type.slice(0, ++k); if (k >= s.type.length) { clearInterval(typing); typing = null; setTimeout(() => go(step + 1), 650); } }, Math.max(12, Math.min(35, 1600 / s.type.length)));
-        return;
-      }
-      go(step + 1);
+    const esc = t => String(t).replace(/</g, '&lt;');
+    function bub(who, html) { const d = document.createElement('div'); d.className = 'mc-b ' + who; d.innerHTML = (who.startsWith('af') ? '<img src="assets/brand/agentforce_icon.png" alt="">' : '') + `<div class="mc-t">${html}</div>`; convo.appendChild(d); convo.scrollTop = convo.scrollHeight; return d; }
+    function thinking() { return bub('af think', '<span class="mc-dots"><i></i><i></i><i></i></span>'); }
+    async function streamAF(text) { const d = bub('af', ''), t = d.querySelector('.mc-t'); const w = text.split(/(\s+)/); let a = ''; for (let k = 0; k < w.length; k++) { a += w[k]; if (k % 2 === 0) { t.innerHTML = a; convo.scrollTop = convo.scrollHeight; await W(32); } } t.innerHTML = text; convo.scrollTop = convo.scrollHeight; }
+    async function typeMe(text, also) { const d = bub('me typing', ''), t = d.querySelector('.mc-t'); const per = Math.max(9, Math.min(30, 1500 / text.length)); for (let k = 1; k <= text.length; k++) { t.textContent = text.slice(0, k); if (also) also.textContent = text.slice(0, k); if (k % 3 === 0) convo.scrollTop = convo.scrollHeight; await W(per); } d.classList.remove('typing'); convo.scrollTop = convo.scrollHeight; }
+    function chip(text) { const d = document.createElement('div'); d.className = 'mc-chip'; d.innerHTML = `<svg viewBox="0 0 24 24" width="13" height="13"><path d="M4 2l15 9.5-6.6 1.4L16 21l-3 1.4-3.6-8L4 18z" fill="currentColor"/></svg>${text}`; convo.appendChild(d); convo.scrollTop = convo.scrollHeight; }
+    function toast(text) { const t = document.createElement('div'); t.className = 'm-toast'; t.innerHTML = `<span>${TICK}</span>${text}`; toasts.appendChild(t); setTimeout(() => t.classList.add('out'), 2600); setTimeout(() => t.remove(), 3200);
+      const c = document.createElement('div'); c.className = 'mc-ok'; c.innerHTML = `<span>${TICK}</span>${text}`; convo.appendChild(c); convo.scrollTop = convo.scrollHeight; }
+    function ripple(h) { if (!h) return; const r = document.createElement('i'); r.className = 'm-rip'; r.style.left = (h.x + h.w / 2) + '%'; r.style.top = (h.y + h.h / 2) + '%'; zoom.appendChild(r); setTimeout(() => r.remove(), 750); }
+    function glide(h) { if (!h) { cur.hidden = true; return; } cur.hidden = false; cur.style.left = (h.x + h.w / 2 + 1.2) + '%'; cur.style.top = (h.y + h.h / 2 + 1.5) + '%'; }
+    async function act() {
+      const s = M.steps[step]; if (!s || busy) return; busy = true; clicks++;
+      const last = step === total - 1;
+      try {
+        ripple(s.hotspot); hot.hidden = true; cur.classList.add('down'); setTimeout(() => cur.classList.remove('down'), 180);
+        if (s.type) {
+          const h = s.hotspot; typed.hidden = false; Object.assign(typed.style, { left: (h.x + 0.6) + '%', top: (h.y + 0.6) + '%', width: (h.w - 1.2) + '%' });
+          await typeMe(s.type, typed); await W(380);
+        } else if (s.you) { await W(120); await typeMe(s.you); await W(220); }
+        else { const tt = String(s.title || '').replace(/<[^>]+>/g, ''); chip(s.chip || (/^send/i.test(tt) ? 'Sent' : /confirm/i.test(s.body || '') ? 'Confirmed' : 'You clicked')); await W(180); }
+        if (s.af) {
+          work.classList.add('on'); const th = thinking(); await W(950);
+          if (!last) { go(step + 1); await W(460); }
+          work.classList.remove('on'); th.remove(); await streamAF(s.af); if (s.ok) toast(s.ok);
+          if (last) { await W(1700); go(total); }
+        } else if (last) { if (s.ok) toast(s.ok); await W(500); go(total); }
+        else { work.classList.add('on', 'quick'); await W(320); work.classList.remove('on', 'quick'); go(step + 1); }
+      } finally { busy = false; }
     }
     hot.addEventListener('click', act);
     hot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
     if ($('.m-next', root)) $('.m-next', root).onclick = act;
-    if ($('.m-prev', root)) $('.m-prev', root).onclick = () => go(step - 1);
+    if ($('.m-prev', root)) $('.m-prev', root).onclick = () => { if (busy || step < 1) return; chip('Went back a step'); go(step - 1); };
     document.addEventListener('keydown', e => { if (!$('.m-intro', root) && $('.m-result', root).hidden && !isVoice) { if (e.key === 'ArrowRight') act(); if (e.key === 'ArrowLeft' && step > 0) go(step - 1); } });
 
     function finish() {

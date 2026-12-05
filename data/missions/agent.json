@@ -28,7 +28,8 @@
     "y": 14.6,
     "w": 8,
     "h": 3.6
-   }
+   },
+   "af": "What do you want your agent to do? Describe the job in plain English, or start from a job-ready template."
   },
   {
    "img": "assets/missions/agent/02.webp",
@@ -51,7 +52,8 @@
     "y": 34.6,
     "w": 3.2,
     "h": 4.8
-   }
+   },
+   "af": "Great brief. What should we call it? It gets its own user record, so you control what it can access."
   },
   {
    "img": "assets/missions/agent/04.webp",
@@ -62,7 +64,9 @@
     "y": 66.4,
     "w": 6.6,
     "h": 3.8
-   }
+   },
+   "you": "Client Intake Agent.",
+   "af": "Taking the brief. I’m configuring subagents and actions from your description…"
   },
   {
    "img": "assets/missions/agent/05.webp",
@@ -73,7 +77,8 @@
     "y": 84.6,
     "w": 23.4,
     "h": 3.8
-   }
+   },
+   "af": "Here’s my proposed design: routing, services Q&A, qualification, lead creation, booking and escalation. Approve it, or tell me what to change."
   },
   {
    "img": "assets/missions/agent/06.webp",
@@ -85,7 +90,8 @@
     "w": 25.8,
     "h": 8
    },
-   "type": "Looks right. Use placeholder stubs for the two custom actions, and use Salesforce Scheduler for booking. Go ahead and build it."
+   "type": "Looks right. Use placeholder stubs for the two custom actions, and use Salesforce Scheduler for booking. Go ahead and build it.",
+   "af": "Built, compiled and self-tested. I found and fixed two gaps. Review all 16 changes?"
   },
   {
    "img": "assets/missions/agent/07.webp",
@@ -97,7 +103,10 @@
     "w": 10.4,
     "h": 3.8
    },
-   "why": "A human reviews everything before it's saved."
+   "why": "A human reviews everything before it's saved.",
+   "you": "Accept all.",
+   "af": "Here’s your agent visually: six subagents, routed from one entry point.",
+   "ok": "16 changes accepted"
   },
   {
    "img": "assets/missions/agent/08.webp",
@@ -108,7 +117,9 @@
     "y": 8.2,
     "w": 2.8,
     "h": 3.8
-   }
+   },
+   "you": "Show me the script.",
+   "af": "Here it is as Agent Script: readable, versionable logic that blends AI reasoning with deterministic rules."
   },
   {
    "img": "assets/missions/agent/09.webp",
@@ -119,7 +130,9 @@
     "y": 1.2,
     "w": 9.6,
     "h": 3.4
-   }
+   },
+   "af": "Ready to test and publish whenever you are.",
+   "ok": "Agent built"
   }
  ],
  "result": {
@@ -160,5 +173,6 @@
   "agentic": "assets/compare/agent_agentic.webp",
   "lc": "The classic way: Flow Builder",
   "la": "The agentic way: describe your agent"
- }
+ },
+ "hello": "Welcome to Agentforce Studio. Let’s build an agent."
 }

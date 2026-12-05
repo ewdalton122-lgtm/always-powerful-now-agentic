@@ -12,7 +12,7 @@
     spark: '<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>',
   };
   const ic = (n, s = 18, sw = 1.9) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
-  const T = (m) => { if (m < 1) return Math.max(1, Math.round(m * 60)) + ' sec'; if (m < 60) return Math.round(m) + ' min'; if (m < 1440) { const h = m / 60; return (h < 10 ? h.toFixed(1).replace('.0', '') : Math.round(h)) + ' hr'; } if (m < 60 * 24 * 60) return Math.round(m / 1440) + ' days'; return Math.round(m / 43200) + ' months'; };
+  const T = (m) => { if (m < 1) return Math.max(1, Math.round(m * 60)) + ' sec'; if (m < 60) return Math.round(m) + ' min'; if (m < 1440) { const h = m / 60; return (h < 10 ? h.toFixed(1).replace('.0', '') : Math.round(h)) + ' hr'; } if (m < 60 * 24 * 60) { const d = Math.round(m / 1440); return d + (d === 1 ? ' day' : ' days'); } return Math.round(m / 43200) + ' months'; };
 
   const S = [
     { id: 'setup', cw: 'Trained admin', aw: 'Anyone with approval', ic: 'gear', tab: 'Setup and fields', rely: 'Complete control over Setup and your data model.', now: 'Setup with Agentforce',
@@ -88,8 +88,33 @@
       cmp: null, go: 'trust.html', goT: 'How trust works' },
   ];
 
+  const SC = () => window.STORY_SCENES || { CLASSIC: {}, AGENTIC: {} };
+  /* mini-screen driver: cursor, clicks, typing, scrolling, dragging */
+  function Mock(el, W) {
+    const body = el.querySelector('.mk-body'), cur = el.querySelector('.mk-cur');
+    let cx = 40, cy = 40;
+    const find = c => body.querySelector(`[data-t="${c}"]`);
+    const pos = t => { const r = el.getBoundingClientRect(), q = t.getBoundingClientRect(); return [Math.min(r.width - 8, q.left - r.left + Math.min(q.width / 2, 60)), q.top - r.top + q.height / 2]; };
+    const rip = () => { const d = document.createElement('i'); d.className = 'mk-rip'; d.style.left = cx + 'px'; d.style.top = cy + 'px'; el.appendChild(d); setTimeout(() => d.remove(), 650); };
+    const move = async (t, ms = 380) => { if (!t) return; [cx, cy] = pos(t); cur.style.transition = `transform ${ms}ms cubic-bezier(.5,0,.2,1)`; cur.style.transform = `translate(${cx}px,${cy}px)`; await W(ms + 30); };
+    const api = {
+      scene: async h => { body.classList.add('sw'); await W(120); body.innerHTML = h; body.scrollTop = 0; body.classList.remove('sw'); await W(140); },
+      async run(acts) { for (const x of acts) await api[x.a](x); },
+      async click(x) { const t = find(x.c); await move(t); cur.classList.add('down'); rip(); t && t.classList.add('hit'); await W(170); cur.classList.remove('down'); },
+      async multi(x) { for (const c of x.cs) { const t = find(c); await move(t, 220); rip(); t && t.classList.add('hit'); await W(90); } },
+      async type(x) { const t = find(x.c); if (!t) return; await move(t, 300); rip(); t.classList.add('focus'); const n = x.t.length, step = n > 60 ? 3 : n > 30 ? 2 : 1, per = Math.max(10, Math.min(38, 700 / (n / step))); for (let k = step; k < n + step; k += step) { t.textContent = x.t.slice(0, k); await W(per); } t.classList.remove('focus'); t.classList.add('filled'); },
+      async scroll(x) { const t = find(x.c); if (!t) return; await move(t, 300); const max = t.scrollHeight - t.clientHeight, ms = x.ms || 900, t0 = performance.now(); el.classList.add('scrolling'); while (true) { const p = Math.min(1, (performance.now() - t0) / ms); t.scrollTop = max * (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); if (p >= 1) break; await W(16); } el.classList.remove('scrolling'); },
+      async drag(x) { const a = find(x.c), b = find(x.to); if (!a || !b) return; await move(a, 300); cur.classList.add('down'); a.classList.add('drag'); const [x0, y0] = [cx, cy]; if (x.sel) { a.classList.add('sel'); } await move(b, 600); if (x.sel) b.classList.add('sel'); else { a.style.transform = ''; a.classList.remove('drag'); b.classList.add('got'); b.innerHTML = a.outerHTML; a.style.visibility = 'hidden'; b.firstChild && b.firstChild.classList && b.firstChild.classList.remove('drag'); } cur.classList.remove('down'); rip(); await W(150); },
+      async reveal(x) { body.querySelectorAll(`[data-r="${x.r}"]`).forEach(e => e.classList.add('on')); await W(260); },
+      async wait(x) { await W(x.ms || 300); },
+    };
+    return api;
+  }
+  const MOCK = (cls, bar) => `<div class="mk ${cls}"><div class="mk-bar"><i></i><i></i><i></i><span>${bar}</span></div><div class="mk-body"></div>${CUR}</div>`;
+  const CUR = '<span class="mk-cur"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 2l15 9.5-6.6 1.4L16 21l-3 1.4-3.6-8L4 18z" fill="#0B1A3A" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>';
+
   function mount(root) {
-    let cmp = {}; fetch('data/compare.json').then(r => r.json()).then(j => { cmp = j; if (cur) paintScreens(cur); }).catch(() => { });
+    let cmp = {}; fetch('data/compare.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { cmp = j; if (cur) paintScreens(cur); }).catch(() => { });
     root.innerHTML = `<div class="st"><nav class="st-nav" role="tablist" aria-label="Capabilities">${S.map((s, i) => `<button type="button" role="tab" data-i="${i}"><span class="st-ni">${ic(s.ic, 18)}</span><span class="st-nt"><b>${s.tab}</b><small>Now: ${s.now}</small></span><span class="st-nd">${ic('tick', 12, 3)}</span></button>`).join('')}</nav>
       <div class="st-stage" aria-live="polite"></div></div>`;
     const stage = root.querySelector('.st-stage');
@@ -99,26 +124,33 @@
     function show(i, auto) {
       run++; const s = S[i]; cur = s;
       root.querySelectorAll('.st-nav [data-i]').forEach(b => { b.classList.toggle('on', +b.dataset.i === i); b.setAttribute('aria-selected', +b.dataset.i === i); });
-      const next = S[(i + 1) % S.length], ext = s.mode === 'extend';
+      const next = S[(i + 1) % S.length], ext = s.mode === 'extend', slack = s.id === 'anywhere';
+      const head = slack ? `<img src="assets/logos/slack_color.svg" alt=""><b>Slackbot</b><span>in #brookhaven-account</span>` : `<img src="assets/brand/agentforce_icon.png" alt=""><b>Agentforce</b><span>Your AI assistant</span>`;
+      const raceCols = `<div class="st-cols">
+            <div class="st-col cl"><div class="st-ch"><span class="pill-classic">The way you remember</span><span class="st-clk">${ic('clock', 14)}<b data-c="c">0 min</b></span></div>
+              ${MOCK('classic', 'your-firm.my.salesforce.com')}
+              <div class="st-cap"><span class="st-sn">Step <b data-k>1</b> of ${s.classic.length}</span><span class="st-ct">${s.classic[0]}</span></div>
+              <div class="st-dots">${s.classic.map(() => '<i></i>').join('')}</div>
+              <div class="st-cf"><span>${ic('steps', 14)} ${s.classic.length} steps</span><span>${ic('who', 14)} ${s.cWho}</span></div></div>
+            <div class="st-col ag"><div class="st-ch"><span class="pill-agentic">The agentic way</span><span class="st-clk">${ic('clock', 14)}<b data-c="a">0 min</b></span></div>
+              <div class="mk af ${slack ? 'sl' : ''}"><div class="af-h">${head}</div><div class="af-body mk-body"><div class="af-empty">${slack ? 'Ask Slackbot about any client.' : 'Hi Eric. What can I help with?'}</div></div><div class="af-in"><span class="af-q"></span><span class="af-car"></span><span class="af-send">${ic('arrow', 13)}</span></div>${CUR}</div>
+              <div class="st-cap ag"><span class="st-sn">1 request</span><span class="st-ct">${s.agentic.join(' · ')}</span></div>
+              <div class="st-cf"><span>${ic('steps', 14)} 1 request</span><span>${ic('who', 14)} ${s.aWho}</span></div></div>
+          </div>`;
+      const extCols = `<div class="st-cols ext">
+            <div class="st-col cl"><div class="st-ch"><span class="pill-classic">What you’ve set up</span></div><ol class="st-steps">${s.classic.map(t => `<li><i>${ic('tick', 11, 3)}</i><span>${t}</span></li>`).join('')}</ol><div class="st-cf"><span></span><span>${ic('who', 14)} ${s.cWho}</span></div></div>
+            <div class="st-flow" aria-hidden="true"><i></i><i></i><i></i><b>Carries over to agents</b></div>
+            <div class="st-col ag"><div class="st-ch"><span class="pill-agentic">What every agent inherits</span></div><ol class="st-steps ag">${s.agentic.map(t => `<li><i>${ic('tick', 11, 3)}</i><span>${t}</span></li>`).join('')}</ol><div class="st-cf"><span></span><span>${ic('who', 14)} ${s.aWho}</span></div></div></div>`;
       stage.innerHTML = `<div class="st-in">
         <div class="st-head"><div><span class="kicker">What you rely on</span><h3>${s.rely}</h3></div><span class="st-new">${ic('spark', 14)} New: ${s.now}</span></div>
         <p class="st-plain">${s.plain}</p>
-        <div class="st-bar"><span class="st-task"><small>${ext ? 'The job' : 'The job'}</small>${s.task}</span>
-          <span class="st-seg">${ext ? '' : `<button type="button" class="on" data-v="race">Race them</button>`}${s.cmp ? `<button type="button" data-v="screens" class="${ext ? 'on' : ''}">See the real screens</button>` : ''}</span></div>
+        <div class="st-bar"><span class="st-task"><small>The job</small>${s.task}</span>
+          <span class="st-seg">${ext ? '' : `<button type="button" class="on" data-v="race">Race them</button>`}${s.cmp ? `<button type="button" data-v="screens">See the real screens</button>` : ''}</span></div>
         <div class="st-view" data-view="race">
-          ${ext ? '' : `<div class="st-score"><span class="sc-c">Classic <b data-sc="c">0 min</b> <em data-sk>step 0/${s.classic.length}</em></span><span class="sc-a">Agentic <b data-sc="a">0 min</b></span></div>`}
-          <div class="st-cols ${ext ? 'ext' : ''}">
-            <div class="st-col cl"><div class="st-ch"><span class="pill-classic">${ext ? 'What you’ve set up' : 'The way you remember'}</span>${ext ? '' : `<span class="st-clk">${ic('clock', 14)}<b data-c="c">0 min</b></span>`}</div>
-              <ol class="st-steps">${s.classic.map(t => `<li><i>${ic('tick', 11, 3)}</i><span>${t}</span></li>`).join('')}</ol>
-              <div class="st-cf"><span>${ext ? '' : `${ic('steps', 14)} ${s.classic.length} steps`}</span><span>${ic('who', 14)} ${s.cWho}</span></div></div>
-            ${ext ? '<div class="st-flow" aria-hidden="true"><i></i><i></i><i></i><b>Carries over to agents</b></div>' : ''}
-            <div class="st-col ag"><div class="st-ch"><span class="pill-agentic">${ext ? 'What every agent inherits' : 'The agentic way'}</span>${ext ? '' : `<span class="st-clk">${ic('clock', 14)}<b data-c="a">0 min</b></span>`}</div>
-              ${ext ? '' : `<div class="st-ask"><small>You type</small><div class="st-q"><span class="st-qt"></span><span class="st-car"></span></div></div>`}
-              <ol class="st-steps ag">${s.agentic.map(t => `<li><i>${ic('tick', 11, 3)}</i><span>${t}</span></li>`).join('')}</ol>
-              <div class="st-cf"><span>${ext ? '' : `${ic('steps', 14)} 1 request`}</span><span>${ic('who', 14)} ${s.aWho}</span></div></div>
-          </div>
+          ${ext ? '' : `<div class="st-score"><span class="sc-c">Classic <b data-sc="c">0 min</b> <em data-sk>step 1/${s.classic.length}</em></span><span class="sc-a">Agentic <b data-sc="a">0 min</b></span></div>`}
+          ${ext ? extCols : raceCols}
           <div class="st-res" hidden></div>
-          ${ext ? '' : `<div class="st-ctl"><button type="button" class="btn btn-primary st-go">${ic('play', 15)} Race them</button><span class="small muted">Simulated clocks; times are illustrative.</span></div>`}
+          ${ext ? '' : `<div class="st-ctl"><button type="button" class="btn btn-primary st-go">${ic('play', 15)} Race them</button><span class="small muted">Recreated screens and simulated clocks; times are illustrative.</span></div>`}
         </div>
         <div class="st-view" data-view="screens" hidden><div class="st-scr"></div></div>
         <div class="st-why"><span class="st-wi">${ic('spark', 18)}</span><div><span class="kicker">Why it matters</span><p>${s.why}</p></div></div>
@@ -126,13 +158,15 @@
         <div class="st-cta"><a class="btn btn-primary btn-sm" href="${s.go}">Try it: ${s.goT} ${ic('arrow', 14)}</a><button type="button" class="btn btn-outline btn-sm st-next">Next: ${next.tab} ${ic('arrow', 14)}</button><span class="st-count">${i + 1} of ${S.length}</span></div></div>`;
       stage.querySelectorAll('[data-v]').forEach(b => b.onclick = () => view(b.dataset.v));
       stage.querySelector('.st-next').onclick = () => { show((i + 1) % S.length); root.querySelector('.st-nav').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
-      if (ext) { stage.querySelector('.st-cols').classList.add('play'); mark(i); return; }
+      if (ext) { mark(i); return; }
+      const sc = SC().CLASSIC[s.id]; if (sc && sc[0]) { const b = stage.querySelector('.mk.classic .mk-body'); b.innerHTML = sc[0].h; }
       stage.querySelector('.st-go').onclick = () => race(s, i);
       if (auto || seen.has('auto-' + s.id)) return;
-      seen.add('auto-' + s.id); const r0 = run; setTimeout(() => { if (r0 === run) race(s, i); }, 650);
+      const r0 = run; setTimeout(() => { if (r0 === run) { seen.add('auto-' + s.id); race(s, i); } }, 700);
     }
     function mark(i) { root.querySelector(`.st-nav [data-i="${i}"]`).classList.add('seen'); }
     function view(v) {
+      if (v === 'screens') run++;
       stage.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v));
       stage.querySelectorAll('.st-view').forEach(x => x.hidden = x.dataset.view !== v);
       if (v === 'screens') paintScreens(cur);
@@ -144,30 +178,53 @@
     }
     async function race(s, i) {
       const my = ++run, W = ms => new Promise((res, rej) => setTimeout(() => my === run ? res() : rej(0), ms));
-      const cols = stage.querySelector('.st-cols'), cl = stage.querySelectorAll('.st-col.cl li'), al = stage.querySelectorAll('.st-col.ag li'), qt = stage.querySelector('.st-qt'), btn = stage.querySelector('.st-go'), res = stage.querySelector('.st-res');
-      const cc = stage.querySelector('[data-c="c"]'), ac = stage.querySelector('[data-c="a"]');
-      cl.forEach(l => l.className = ''); al.forEach(l => l.className = ''); qt.textContent = ''; res.hidden = true; cols.classList.add('racing'); cols.classList.remove('done');
-      btn.disabled = true; btn.innerHTML = `${ic('clock', 15)} Racing…`;
-      const CT = 5600, t0 = performance.now(); let aDone = false, aT = 0;
-      const tick = () => { if (my !== run) return; const e = performance.now() - t0; const p = Math.min(1, e / CT); cc.textContent = T(s.cMin * p); const scc = stage.querySelector('[data-sc="c"]'); if (scc) { scc.textContent = cc.textContent; stage.querySelector('[data-sk]').textContent = 'step ' + Math.min(cl.length, Math.floor(p * cl.length) + (p < 1 ? 1 : 0)) + '/' + cl.length; }
-        const k = Math.min(cl.length, Math.floor(p * cl.length + 0.0001)); cl.forEach((l, j) => { l.classList.toggle('ok', j < k); l.classList.toggle('now', j === k && p < 1); });
-        if (p < 1) requestAnimationFrame(tick); else { cols.classList.add('cdone'); finish(); } };
-      requestAnimationFrame(tick);
-      const finish = () => { if (!aDone) return; btn.disabled = false; btn.innerHTML = `${ic('redo', 15)} Race again`; cols.classList.remove('racing'); cols.classList.add('done'); mark(i); };
-      try {
-        // agentic: type the ask, then three steps
-        const sp = Math.max(9, Math.min(24, 1500 / s.ask.length)); stage.querySelector('.st-ask').classList.add('typing');
-        for (let k = 1; k <= s.ask.length; k += 2) { qt.textContent = s.ask.slice(0, k); await W(sp * 2); } qt.textContent = s.ask; stage.querySelector('.st-ask').classList.remove('typing'); stage.querySelector('.st-ask').classList.add('sent');
-        const a0 = performance.now(), AT = 1500; const at = () => { if (my !== run) return; const p = Math.min(1, (performance.now() - a0) / AT); ac.textContent = T(s.aMin * p); const sca = stage.querySelector('[data-sc="a"]'); if (sca) sca.textContent = ac.textContent; if (p < 1) requestAnimationFrame(at); }; requestAnimationFrame(at);
-        for (let j = 0; j < al.length; j++) { al[j].classList.add('now'); await W(AT / al.length); al[j].classList.replace('now', 'ok'); }
-        await W(80); ac.textContent = T(s.aMin); aDone = true; cols.classList.add('adone'); const sca2 = stage.querySelector('[data-sc="a"]'); if (sca2) { sca2.textContent = T(s.aMin); stage.querySelector('.st-score').classList.add('adone'); }
-        const k = stage.querySelectorAll('.st-col.cl li.ok').length;
-        res.hidden = false; res.innerHTML = `<span class="st-rb">${ic('tick', 16, 3)}</span><div><b>The agentic way is done: one request, ${T(s.aMin)}.</b><span>The way you remember is on step ${Math.min(k + 1, cl.length)} of ${cl.length}${k < cl.length ? ', and it’s only getting started' : ''}.</span></div>`;
-        if (cols.classList.contains('cdone')) finish();
-        else { const wait = () => { if (my !== run) return; if (cols.classList.contains('cdone')) { res.querySelector('span:last-child').textContent = `The way you remember just finished: ${cl.length} steps, about ${T(s.cMin)}. Both still work; now you get to choose.`; finish(); } else setTimeout(wait, 120); }; wait(); }
-      } catch (e) { }
+      const scenes = SC().CLASSIC[s.id] || [], ag = SC().AGENTIC[s.id] || { res: '' }, n = s.classic.length;
+      const cols = stage.querySelector('.st-cols'), btn = stage.querySelector('.st-go'), res = stage.querySelector('.st-res');
+      const cc = stage.querySelector('[data-c="c"]'), ac = stage.querySelector('[data-c="a"]'), scc = stage.querySelector('[data-sc="c"]'), sca = stage.querySelector('[data-sc="a"]'), sk = stage.querySelector('[data-sk]');
+      const dots = stage.querySelectorAll('.st-dots i'), kEl = stage.querySelector('[data-k]'), ct = stage.querySelector('.st-col.cl .st-ct');
+      const cm = Mock(stage.querySelector('.mk.classic'), W), af = stage.querySelector('.mk.af'), afb = af.querySelector('.af-body'), aq = af.querySelector('.af-q');
+      res.hidden = true; cols.className = 'st-cols racing'; stage.querySelector('.st-score') && stage.querySelector('.st-score').classList.remove('adone');
+      afb.innerHTML = `<div class="af-empty">${s.id === 'anywhere' ? 'Ask Slackbot about any client.' : 'Hi Eric. What can I help with?'}</div>`; aq.textContent = ''; af.classList.remove('typing', 'sent');
+      dots.forEach(d => d.className = ''); btn.disabled = true; btn.innerHTML = `${ic('clock', 15)} Racing…`;
+      let cStep = 0, aDone = false, cDone = false;
+      const setC = (k, f) => { const t = T(s.cMin * Math.min(1, (k + f) / n)); cc.textContent = t; if (scc) { scc.textContent = t; sk.textContent = `step ${Math.min(n, k + 1)}/${n}`; } };
+      const done = () => { if (!(aDone && cDone)) return; btn.disabled = false; btn.innerHTML = `${ic('redo', 15)} Race again`; cols.classList.remove('racing'); cols.classList.add('done'); mark(i);
+        res.querySelector('[data-cl]') && (res.querySelector('[data-cl]').textContent = `The way you remember just finished: ${n} steps, about ${T(s.cMin)}. Both still work; now you get to choose.`); };
+      // classic lane
+      const classic = (async () => {
+        for (let k = 0; k < n; k++) {
+          cStep = k; kEl.textContent = k + 1; ct.textContent = s.classic[k].replace(/&amp;/g, '&'); ct.classList.remove('in'); void ct.offsetWidth; ct.classList.add('in');
+          dots.forEach((d, j) => { d.classList.toggle('ok', j < k); d.classList.toggle('now', j === k); });
+          const sc = scenes[k]; const t0 = performance.now();
+          const clk = setInterval(() => { if (my !== run) return clearInterval(clk); setC(k, Math.min(.95, (performance.now() - t0) / 1400)); }, 60);
+          try { if (sc) { if (k > 0) await cm.scene(sc.h); await cm.run(sc.acts || []); } else await W(900); await W(220); } finally { clearInterval(clk); }
+          setC(k, 1);
+        }
+        dots.forEach(d => { d.classList.add('ok'); d.classList.remove('now'); }); cDone = true; cols.classList.add('cdone'); done();
+      })();
+      // agentic lane
+      const agentic = (async () => {
+        await W(300); af.classList.add('typing'); const A0 = performance.now(), AT = 3600;
+        const clk = setInterval(() => { if (my !== run) return clearInterval(clk); const t = T(s.aMin * Math.min(.97, (performance.now() - A0) / AT)); ac.textContent = t; if (sca) sca.textContent = t; }, 60);
+        try {
+          const L = s.ask.length, st = L > 90 ? 3 : 2; for (let k = st; k < L + st; k += st) { aq.textContent = s.ask.slice(0, k); await W(Math.max(8, 900 / (L / st))); }
+          af.classList.remove('typing'); af.classList.add('sent'); await W(160);
+          afb.querySelector('.af-empty') && afb.querySelector('.af-empty').remove();
+          const me = document.createElement('div'); me.className = 'af-msg me'; me.textContent = s.ask; afb.appendChild(me); aq.textContent = ''; af.classList.remove('sent');
+          const th = document.createElement('div'); th.className = 'af-think'; afb.appendChild(th);
+          const lines = s.agentic.slice(0, 2);
+          for (const l of lines) { const d = document.createElement('span'); d.innerHTML = `<i class="sp"></i>${l}`; th.appendChild(d); afb.scrollTop = afb.scrollHeight; await W(520); d.classList.add('ok'); }
+          await W(120); th.classList.add('fold');
+          const r = document.createElement('div'); r.className = 'af-res'; r.innerHTML = ag.res; afb.appendChild(r); afb.scrollTop = afb.scrollHeight; await W(450);
+          if (ag.after) { const am = Mock(af, W); for (const x of ag.after) { if (x.a === 'click') { const t = r.querySelector(`[data-t="${x.c}"]`); await am.click({ c: x.c }).catch(() => { }); t && t.classList.add('hit'); } else if (x.a === 'reveal') { r.querySelectorAll(`[data-r="${x.r}"]`).forEach(e => e.classList.add('on')); afb.scrollTop = afb.scrollHeight; await W(320); } else await W(x.ms || 300); } }
+        } finally { clearInterval(clk); }
+        ac.textContent = T(s.aMin); if (sca) { sca.textContent = T(s.aMin); stage.querySelector('.st-score').classList.add('adone'); }
+        aDone = true; cols.classList.add('adone');
+        res.hidden = false; res.innerHTML = `<span class="st-rb">${ic('tick', 16, 3)}</span><div><b>The agentic way is done: one request, ${T(s.aMin)}.</b><span data-cl>${cDone ? `The way you remember just finished: ${n} steps, about ${T(s.cMin)}.` : `The way you remember is on step ${cStep + 1} of ${n}, and it’s only getting started.`}</span></div>`;
+        done();
+      })();
+      try { await Promise.all([classic, agentic]); } catch (e) { }
     }
-    // first race starts when the section scrolls into view
     let started = false;
     new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !started) { started = true; show(0); } }), { rootMargin: '-25% 0px -45% 0px' }).observe(root);
     show(0, true);

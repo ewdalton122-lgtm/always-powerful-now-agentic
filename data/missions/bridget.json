@@ -29,7 +29,9 @@
     "y": 86.5,
     "w": 21,
     "h": 7.5
-   }
+   },
+   "you": "Watch me add a client in the billing app.",
+   "af": "Learned it. Give me a task and I’ll run it the same way every time."
   },
   {
    "html": "run",
@@ -40,7 +42,10 @@
     "y": 86.5,
     "w": 21,
     "h": 7.5
-   }
+   },
+   "you": "A new client was just created in Salesforce. Add them to billing.",
+   "af": "Done. The client is keyed into the billing system, step for step, the same way every time.",
+   "ok": "Client created in billing"
   },
   {
    "html": "heal",
@@ -51,7 +56,10 @@
     "y": 86.5,
     "w": 21,
     "h": 7.5
-   }
+   },
+   "you": "The vendor just updated their app.",
+   "af": "The Save button moved. I found it, adapted, and kept going. Nothing broke.",
+   "ok": "Self-healed"
   }
  ],
  "result": {
@@ -94,5 +102,6 @@
   "lc": "The classic way: manual entry",
   "la": "The agentic way: Bridget does it",
   "illustrative": true
- }
+ },
+ "hello": "I’m Bridget. Show me a browser-based app once and I’ll learn it."
 }

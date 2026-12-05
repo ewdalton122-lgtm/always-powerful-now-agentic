@@ -29,7 +29,8 @@
     "w": 25.4,
     "h": 8.6
    },
-   "type": "Update this opportunity: move the close date to December 22, 2026 and set the next step to Send revised pricing to Dana."
+   "type": "Update this opportunity: move the close date to December 22, 2026 and set the next step to Send revised pricing to Dana.",
+   "af": "Here’s exactly what I’ll change on the opportunity: Close Date to December 22, 2026 and Next Step to “Send revised pricing to Dana.” Confirm?"
   },
   {
    "img": "assets/missions/anywhere/02.webp",
@@ -40,7 +41,10 @@
     "y": 56,
     "w": 6.2,
     "h": 4.4
-   }
+   },
+   "you": "Confirm.",
+   "af": "Updated. Both fields are saved on the opportunity, with your name on the change.",
+   "ok": "Opportunity updated"
   },
   {
    "img": "assets/missions/anywhere/03.webp",
@@ -51,7 +55,9 @@
     "y": 65.4,
     "w": 21.4,
     "h": 10
-   }
+   },
+   "you": "Can I do this outside Salesforce?",
+   "af": "Yes. Ask me the same way in Slack, ChatGPT, Microsoft Copilot or on your phone. Same data, same permissions."
   }
  ],
  "result": {
@@ -106,5 +112,6 @@
   "agentic": "assets/compare/deal_agentic.webp",
   "lc": "The classic way: the edit form",
   "la": "The agentic way: say what changed"
- }
+ },
+ "hello": "I’m right beside this record. Tell me what changed."
 }

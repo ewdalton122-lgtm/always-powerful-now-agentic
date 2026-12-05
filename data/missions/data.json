@@ -28,7 +28,8 @@
     "y": 60.6,
     "w": 80,
     "h": 3.8
-   }
+   },
+   "af": "Your CRM data streams are live and refresh on their own, with warehouses like Snowflake connected through Zero Copy."
   },
   {
    "img": "assets/missions/data/02.webp",
@@ -39,7 +40,9 @@
     "y": 32.6,
     "w": 54.6,
     "h": 9.6
-   }
+   },
+   "you": "Brief me on City of Brookhaven Water Utility.",
+   "af": "Here’s the full picture: contacts, open tasks, cases and opportunities, together. Two things stand out."
   },
   {
    "img": "assets/missions/data/03.webp",
@@ -51,7 +54,9 @@
     "w": 55,
     "h": 22
    },
-   "why": "Agents, apps and analytics share the same client record."
+   "why": "Agents, apps and analytics share the same client record.",
+   "you": "What should I worry about?",
+   "af": "Two critical cases are open, and they opened a fee-schedule request today. I’d lead with those."
   },
   {
    "img": "assets/missions/data/04.webp",
@@ -62,7 +67,10 @@
     "y": 53,
     "w": 55.6,
     "h": 8.6
-   }
+   },
+   "you": "Give me talking points for the meeting.",
+   "af": "Three talking points, each grounded in their records. Want me to draft the follow-up too?",
+   "ok": "Briefing ready"
   }
  ],
  "result": {
@@ -95,5 +103,6 @@
   "agentic": "assets/compare/account_agentic.webp",
   "lc": "The classic way: every field, every related list",
   "la": "The agentic way: a briefing in one ask"
- }
+ },
+ "hello": "Data 360 is connected. Ask me about any client."
 }
