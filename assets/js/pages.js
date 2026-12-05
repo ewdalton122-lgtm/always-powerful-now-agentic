@@ -64,12 +64,28 @@ document.addEventListener('DOMContentLoaded', () => {
     data: 'How would Data 360 and Zero Copy connect our billing or practice-management system?',
     trust: 'How do permissions, grounding and the audit trail work for our client data?'
   };
+
+  async function renderEdition() {
+    const box = document.getElementById('plan-edition'); if (!box || !A.fit) return;
+    const E = await fetch('data/editions.json', { cache: 'no-cache' }).then(r => r.json());
+    let tier = A.fit === 'advanced-service' ? 'advanced' : A.fit, cloud = (A.fit === 'advanced-service' || A.role === 'ops') ? 'service' : 'sales', nudge = '';
+    if (A.pain === 'trust' && tier === 'core') { tier = 'advanced'; nudge = ' You also told us confidence with client data matters most, so we’ve nudged you to Advanced for its built-in backup, archiving and sensitive-data detection.'; }
+    const C = E.clouds[cloud], T = C[tier];
+    const WHY = { core: 'You want AI, Slack and analytics in everyday work. Core includes all of that, plus Premier Success and Flex Credits, in one edition.', advanced: 'You want stronger data protection and more AI capacity. Advanced adds backup, archiving and sensitive-data detection on top of everything in Core.', 'advanced-service': 'You want an AI agent answering clients around the clock. Advanced Service includes the Help Agent, and you pay only when it resolves the issue.', max: 'You want the complete agentic suite. Max adds the full set of agents and apps, with the most AI capacity.' };
+    const hi = T.adds.filter(a => !/^Everything/.test(a.name)).slice(0, 3);
+    const tick = '<svg viewBox="0 0 24 24" width="13" height="13"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    box.innerHTML = `<div class="pe"><div class="pe-h"><span class="kicker">Your likely starting edition</span><h3>${C.label} <b>${T.name}</b></h3><small>Replaces ${T.replaces} Edition · ${Number(T.credits).toLocaleString('en-US')} Flex Credits a year</small></div>
+      <p>${WHY[A.fit] || ''}${nudge}</p>
+      <div class="pe-hi">${hi.map(a => `<span>${tick}${a.name}</span>`).join('')}<span>${tick}Agentforce, Slack, Tableau Next, data security and Premier Success in every edition</span></div>
+      <a class="btn btn-primary btn-sm" href="editions.html#${cloud}-${tier}">See everything in ${T.name} &rarr;</a><p class="pe-note">A starting point, not a quote. Your Salesforce team can confirm the right fit and pricing.</p></div>`;
+  }
   async function plan() {
     const idx = await fetch('data/missions/index.json', { cache: 'no-cache' }).then(r => r.json());
     const ids = [...new Set([...BY_PAIN[A.pain], BY_ROLE[A.role], BY_WHERE[A.where]])].slice(0, 4);
     const ms = ids.map(id => idx.missions.find(m => m.id === id)).filter(Boolean);
-    document.getElementById('plan-title').innerHTML = `For a ${ROLE[A.role]} in <span class="btext">${FIRM[A.firm]}</span>`;
-    document.getElementById('plan-lead').textContent = `You told us you'd most like to get back: "${quiz.querySelector('[data-q=pain] .q-opt.on b').textContent.toLowerCase()}". Here's what's new in Salesforce for that, and where to look first.`; try { localStorage.setItem('sfReintro.plan', JSON.stringify({ role: A.role, firm: A.firm, pain: A.pain })); } catch (e) {}
+    try { await renderEdition(); } catch (e) { }
+    document.getElementById('plan-title').innerHTML = `For ${/^[aeiou]/i.test(ROLE[A.role]) ? 'an' : 'a'} ${ROLE[A.role]} in <span class="btext">${FIRM[A.firm]}</span>`;
+    document.getElementById('plan-lead').textContent = `You told us you'd most like to get back: "${quiz.querySelector('[data-q=pain] .q-opt.on b').textContent.toLowerCase().replace(/\bai\b/g, 'AI')}". Here's what's new in Salesforce for that, and where to look first.`; try { localStorage.setItem('sfReintro.plan', JSON.stringify({ role: A.role, firm: A.firm, pain: A.pain })); } catch (e) {}
     document.getElementById('plan-missions').innerHTML = ms.map((m, k) => `<a class="plan-mission" href="mission.html?id=${m.id}">${m.thumb ? `<img src="${m.thumb}" alt="">` : `<span class="num">Mission ${m.n}</span>`}<div><span class="kicker">${k === 0 ? 'Start here · ' : ''}Mission ${m.n} · ${m.minutes} min</span><h3 class="h3">${m.title}</h3><p class="muted small" style="margin:4px 0 0">${m.mission}</p></div></a>`).join('');
     const tick = '<span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
     document.getElementById('plan-meaning').innerHTML = [MEAN[A.pain], WHERE[A.where], 'Every claim on this site is labelled GA, Beta, Preview, Pilot or Coming, so you know what\'s real today.'].map(x => `<li>${tick}<span>${x}</span></li>`).join('');

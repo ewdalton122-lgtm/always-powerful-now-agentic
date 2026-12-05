@@ -1,0 +1,85 @@
+{
+ "_about": "Single source for the Editions page, home band and Start here recommendation. No prices by design. Verified against Salesforce's Sept 3, 2026 announcement, the Sales and Service pricing pages, the Success Plans pricing page and the Flex Credits rate card (08.31.2026).",
+ "asOf": "December 2026",
+ "replaces": [
+  { "from": "Enterprise Edition", "to": "Core", "id": "core" },
+  { "from": "Unlimited Edition", "to": "Advanced", "id": "advanced" },
+  { "from": "Agentforce 1 Edition", "to": "Max", "id": "max" }
+ ],
+ "smallTeams": "Starter Suite and Pro Suite remain for small businesses. If you were on Professional Edition, Pro Suite is the closest match.",
+ "bundle": [
+  { "k": "crm", "name": "Your CRM edition", "line": "Sales or Service, the way you know it" },
+  { "k": "ai", "name": "AI agents", "line": "Agentforce skills built in" },
+  { "k": "slack", "name": "Slack", "line": "Slack and Slackbot for every team" },
+  { "k": "tableau", "name": "Analytics", "line": "Tableau Next, agentic analytics" },
+  { "k": "security", "name": "Data security", "line": "Protection as AI use grows" },
+  { "k": "success", "name": "Success plan", "line": "Premier Success, expert help" },
+  { "k": "credits", "name": "AI capacity", "line": "Flex Credits to run agents" }
+ ],
+ "everyEdition": [
+  { "k": "ai", "name": "Agentforce AI", "line": "Built-in agent skills such as Account Research and Agentforce Coworker.", "link": "mission.html?id=coworker", "linkT": "Meet your AI coworker", "wasAddon": true },
+  { "k": "slack", "name": "Slack and Slackbot", "line": "Agents and Slackbot work alongside your teams on deals and client issues.", "link": "mission.html?id=anywhere", "linkT": "Salesforce wherever you work", "wasAddon": true },
+  { "k": "tableau", "name": "Tableau Next", "line": "Agentic analytics: ask questions and get governed answers and dashboards.", "link": "mission.html?id=insights", "linkT": "Just ask your data", "wasAddon": true },
+  { "k": "security", "name": "Data security", "line": "Protects sensitive data and manages permission changes as AI use grows.", "link": "trust.html", "linkT": "How trust works", "wasAddon": true },
+  { "k": "success", "name": "Premier Success Plan", "line": "Onboarding, unlimited expert coaching and 24/7 support.", "link": "#first-90", "linkT": "Your first 90 days", "wasAddon": true },
+  { "k": "credits", "name": "Flex Credits", "line": "Capacity to try, launch and expand agents from day one.", "link": "#credits", "linkT": "How Flex Credits work", "wasAddon": true }
+ ],
+ "clouds": {
+  "sales": {
+   "label": "Agentforce Sales",
+   "core": { "name": "Core", "replaces": "Enterprise", "head": "The CRM for sales with built-in AI, Slack, Tableau and Agentforce skills to keep every deal moving.", "credits": 500000,
+    "adds": [ { "name": "Everything you know from Enterprise", "line": "Pipeline, forecasting, quoting and automation" }, { "name": "Slack Business+", "line": "Deal rooms and Slackbot", "wasAddon": true }, { "name": "Tableau Next", "line": "Agentic analytics", "wasAddon": true }, { "name": "Momentum", "line": "Captures activity and keeps records current", "wasAddon": true }, { "name": "Premier Success", "line": "Expert guidance and 24/7 support", "wasAddon": true } ],
+    "firm": "Partners and client teams get AI briefings, Slack deal rooms and dashboards from day one." },
+   "advanced": { "name": "Advanced", "replaces": "Unlimited", "head": "The CRM for sales with enhanced security and agents that help you keep deals moving.", "credits": 1000000,
+    "adds": [ { "name": "Everything in Core", "line": "Plus more AI capacity and data storage" }, { "name": "Sales Programs", "line": "Repeatable playbooks and incentives", "wasAddon": true }, { "name": "Backup & Recover and Archive", "line": "Restore and retain client data", "wasAddon": true }, { "name": "Data Detect and Security Center", "line": "Find sensitive data; monitor security", "wasAddon": true } ],
+    "firm": "For firms that hold sensitive client data: backup, archiving and sensitive-data detection come built in." },
+   "max": { "name": "Max", "replaces": "Agentforce 1", "head": "The most complete sales platform, uniting AI, CRM and data to help every seller hit quota.", "credits": 2750000,
+    "adds": [ { "name": "Everything in Advanced", "line": "Plus the most AI capacity" }, { "name": "Agentforce for Sales and Coworker", "line": "Agents for prospecting and pipeline", "wasAddon": true }, { "name": "Advanced Momentum", "line": "Deeper activity capture", "wasAddon": true }, { "name": "Spiff, Sales Planning and Maps", "line": "Incentives, territories and routes", "wasAddon": true }, { "name": "Slack Enterprise+", "line": "Enterprise-grade Slack", "wasAddon": true } ],
+    "firm": "The complete platform for growth: agents across the pipeline, plus incentives and territory planning.", "future": "Max will also include Headless 360 capacity." }
+  },
+  "service": {
+   "label": "Agentforce Service",
+   "core": { "name": "Core", "replaces": "Enterprise", "head": "The CRM for service, with every essential tool to manage cases and resolve issues fast.", "credits": 500000,
+    "adds": [ { "name": "Case management", "line": "Every client request, tracked to resolution" }, { "name": "Self-service help center", "line": "Clients find answers themselves" }, { "name": "Slack Business+ with Slackbot", "line": "Swarm cases with your team", "wasAddon": true }, { "name": "Premier Success", "line": "Expert guidance and 24/7 support", "wasAddon": true } ],
+    "firm": "Client service teams track every request, offer self-service and swarm issues in Slack." },
+   "advanced": { "name": "Advanced", "replaces": "Unlimited", "head": "The CRM for service with AI-powered channels, protected data and smarter client insights.", "credits": 1000000,
+    "adds": [ { "name": "Everything in Core", "line": "Plus more AI capacity" }, { "name": "Help Agent", "line": "An AI agent that answers clients on any channel, priced on outcomes", "wasAddon": true }, { "name": "Full sandbox", "line": "Build and test safely", "wasAddon": true }, { "name": "Backup & Recover and Data Detect", "line": "Restore data; find sensitive data", "wasAddon": true } ],
+    "firm": "An AI agent answers clients around the clock, and you only pay when an issue is resolved." },
+   "max": { "name": "Max", "replaces": "Agentforce 1", "head": "The complete service platform, combining AI, CRM and data for efficient, effective service.", "credits": 2750000,
+    "adds": [ { "name": "Everything in Advanced", "line": "Plus the most AI capacity" }, { "name": "Full Agentforce for Service", "line": "Service Rep Assistant, all agent templates, unmetered Coworker", "wasAddon": true }, { "name": "Contact center", "line": "Digital channels plus workforce and quality management", "wasAddon": true }, { "name": "IT Service", "line": "An employee AI agent for IT requests", "wasAddon": true }, { "name": "Slack Enterprise+", "line": "Enterprise-grade Slack", "wasAddon": true } ],
+    "firm": "Run client service and internal IT on one platform, with agents across every channel.", "future": "Max will also include Headless 360 capacity." }
+  }
+ },
+ "credits": { "perAction": 20, "perVoiceAction": 30, "sandboxPerAction": 16, "note": "One Agentforce action (such as updating a record, summarizing a case or answering a question) uses 20 Flex Credits. Voice actions use 30. Included credits are per org, per year." },
+ "success": {
+  "includes": ["Onboarding", "Unlimited 1-to-1 expert coaching", "A Success Path for deploying Agentforce", "Two Success Reviews a year", "Health checks and recommendations", "24/7 technical support, with a 1-hour response for business-stopping issues", "Developer support for custom code", "25% off instructor-led training and certifications"],
+  "stages": [
+   { "days": "Days 0–30", "title": "Set up and quick wins", "items": ["Onboarding with Salesforce experts", "Setup with Agentforce for your first changes", "Slack connected to your CRM"], "mission": "setup", "missionT": "Change your org by asking" },
+   { "days": "Days 31–60", "title": "Your first agent live", "items": ["Expert coaching on your first use case", "Describe it, then let Agent Optimizer build and test it", "A health check before go-live"], "mission": "agent", "missionT": "Build an agent by describing it" },
+   { "days": "Days 61–90", "title": "Adoption and value", "items": ["Coworker planning every rep’s week", "Tableau Next dashboards for leaders", "A Success Review to plan what’s next"], "mission": "coworker", "missionT": "Meet your AI coworker" }
+  ]
+ },
+ "ecosystem": [
+  { "k": "agents", "name": "Ready-made agents and actions", "line": "AgentExchange (the new name for AppExchange) offers agent templates, topics and actions that have passed security review. Find them right inside Agentforce Builder and Slack." },
+  { "k": "apps", "name": "Apps for services firms", "line": "Partners such as Certinia for professional services automation, Bullhorn for staffing and recruiting, and Docusign for agreements extend Salesforce with agent actions." },
+  { "k": "partners", "name": "Implementation partners", "line": "Consulting partners large and small help you plan, build and adopt, alongside the Premier Success expertise now included in your edition." }
+ ],
+ "fit": {
+  "q": "What matters most in the next year?",
+  "options": [
+   { "v": "core", "label": "Get AI, Slack and analytics into everyday work", "sub": "Briefings, Slack deal rooms, dashboards" },
+   { "v": "advanced", "label": "Stronger data protection and more AI capacity", "sub": "Backup, archiving, sensitive-data detection" },
+   { "v": "advanced-service", "label": "An AI agent answering clients around the clock", "sub": "Pay only when an issue is resolved" },
+   { "v": "max", "label": "The complete agentic suite", "sub": "Contact center, IT service, planning and incentives" }
+  ]
+ },
+ "notes": ["No prices are shown here. Your Salesforce team can walk you through pricing.", "Existing customer pricing on legacy editions remains unchanged.", "Packaging and availability vary by region; confirm details with your Salesforce team.", "Agentforce Industries editions follow later this fall."],
+ "sources": [
+  { "label": "Salesforce announcement, Sept 3, 2026", "url": "https://www.salesforce.com/news/stories/salesforce-simplifies-editions-2026/" },
+  { "label": "Sales pricing and editions", "url": "https://www.salesforce.com/sales/pricing/" },
+  { "label": "Service pricing and editions", "url": "https://www.salesforce.com/service/pricing/" },
+  { "label": "Premier Success Plan", "url": "https://www.salesforce.com/services/success-plans/premier/" },
+  { "label": "Flex Credits rate card (08.31.2026)", "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-08.31.2026.pdf" },
+  { "label": "AgentExchange explained", "url": "https://appexchange.salesforce.com/learn/agentexchange-explained" }
+ ]
+}
