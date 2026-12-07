@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }), { threshold: [0, .5] }).observe(slot);
   v.addEventListener('ended', () => box.classList.remove('mini'));
   bar.querySelector('[data-act=play]').addEventListener('click', e => { e.stopPropagation(); v.paused ? v.play() : v.pause(); e.currentTarget.innerHTML = v.paused ? '&#9654;' : '&#10073;&#10073;'; });
-  bar.querySelector('[data-act=expand]').addEventListener('click', e => { e.stopPropagation(); slot.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  bar.querySelector('[data-act=expand]').addEventListener('click', e => { e.stopPropagation(); document.dispatchEvent(new CustomEvent('theme:show', { detail: 'story' })); setTimeout(() => slot.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); });
   bar.querySelector('[data-act=close]').addEventListener('click', e => { e.stopPropagation(); v.pause(); dismissed = true; box.classList.remove('mini'); });
   v.addEventListener('play', () => { dismissed = false; const b = bar.querySelector('[data-act=play]'); if (b) b.innerHTML = '&#10073;&#10073;'; });
   v.addEventListener('pause', () => { const b = bar.querySelector('[data-act=play]'); if (b) b.innerHTML = '&#9654;'; });

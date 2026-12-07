@@ -58,7 +58,7 @@
       cMin: 43200 * 5, cWho: 'A project team, then a staffed queue',
       ask: 'Hire Fin to answer client questions 24/7, using our help articles and policies.',
       agentic: ['Start with an agent already trained for the job', 'Point it at your knowledge, rules and systems', 'Go live and watch its resolution rate'], aMin: 1440 * 45, aWho: 'Your team, with a partner if you like',
-      why: 'You no longer have to build every capability from scratch or add headcount to cover more volume. Fin resolves 76% of conversations on average across 30,000+ companies, and Piper deploys in 45 days on average.',
+      why: 'You no longer have to build every capability from scratch or add headcount to cover more volume. Fin resolves 76% of conversations on average, and Piper deploys in 45 days on average.',
       cmp: 'service', go: 'mission.html?id=jobready', goT: 'Hire a job-ready agent' },
     { id: 'data', cw: 'Analyst + finance', aw: 'Anyone with access', ic: 'db', tab: 'Your client data', rely: 'A trusted system of record.', now: 'Data 360',
       plain: 'Data 360 connects the systems you already have (billing, projects, your data warehouse) into one live client profile, without copying the data.',
