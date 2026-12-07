@@ -78,8 +78,8 @@
   "headline": "Client service that <span class=\"gtext\">never clocks out.</span>",
   "meaning": [
    "Answer, qualify and book around the clock, with people for what matters.",
-   "<b>Fin</b>, now part of Salesforce, averages a 76% resolution rate across 30,000+ companies.",
-   "<b>Piper</b> qualifies and books inbound leads; customers deploy it in 45 days on average."
+   "<b>Fin, your customer agent</b>, now part of Salesforce, averages a 76% resolution rate.",
+   "<b>Piper, your inbound pipe gen agent</b>, qualifies and books inbound leads; customers deploy it in 45 days on average."
   ],
   "need": [
    {
@@ -96,7 +96,7 @@
    },
    {
     "name": "Hunter, your outbound sales agent",
-    "status": "soon"
+    "status": "pilot"
    }
   ],
   "note": "The demo shows the Client Intake Agent in a Salesforce demo org; lead creation is wired up per firm.",

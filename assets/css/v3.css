@@ -139,3 +139,16 @@
 .agc-facts p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .fl-steps,.rk-two{overflow:auto;min-height:0;flex:1}
 .dm-flow .fl-log{flex:none}
+.agc-front h3 .agc-role{display:block;font-size:15px;font-weight:700;color:var(--c);letter-spacing:0;margin-top:2px}
+.agc-plug{margin-top:8px;font-size:12.5px;font-weight:700;color:#06786f;background:rgba(6,165,154,.12);border-radius:999px;padding:4px 10px}
+.agc-front .badge{margin-top:10px}
+.dm-info ul{margin:0;padding:12px 14px 4px 30px;display:grid;gap:8px;font-size:13px;color:#032D60;line-height:1.4}
+.dm-info .dm-note{color:#5C5C5C;padding:6px 14px 0;font-size:12.5px}
+.dm-links{display:flex;flex-direction:column;gap:6px;padding:10px 14px}
+.dm-links a{font-size:12.5px;font-weight:700;color:#0176D3}
+.agp{margin-top:34px}
+.agp-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}
+@media (max-width:760px){.agp-g{grid-template-columns:1fr}}
+.agp-t{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:18px;background:#fff;border:1px solid #E3ECF7;box-shadow:0 8px 24px rgba(0,30,91,.06);color:#032D60;text-decoration:none}
+.agp-t b{font-size:19px}.agp-t p{margin:0;color:#3E4B5F}.agp-t small{color:#5C5C5C}.agp-t em{font-style:normal;font-weight:700;color:#0176D3;margin-top:4px}
+.agp-t .badge{align-self:flex-start}

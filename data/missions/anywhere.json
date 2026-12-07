@@ -75,11 +75,11 @@
    },
    {
     "name": "ChatGPTforce (Salesforce in ChatGPT)",
-    "status": "ga"
+    "status": "beta"
    },
    {
     "name": "Copilotforce (Salesforce in Microsoft Copilot)",
-    "status": "preview"
+    "status": "beta"
    },
    {
     "name": "Sales Cloud in Teams",

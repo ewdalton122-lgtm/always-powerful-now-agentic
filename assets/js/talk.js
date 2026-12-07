@@ -96,6 +96,21 @@
       <div class="ka-kpis k3"><div><b>4</b><span>Open cases</span></div><div><b data-avg>2.6 days</b><span>Avg time to resolve</span></div><div><b>9/10</b><span>Latest survey</span></div></div>
       <svg class="ka-line" viewBox="0 0 300 90" preserveAspectRatio="none"><path class="ar"/><path class="ln"/></svg><div class="ka-lx" data-lx></div>
       <div class="ka-cat"><span>Leaks <i style="--w:100%"></i>6</span><span>Meters <i style="--w:66%"></i>4</span><span>Billing <i style="--w:50%"></i>3</span><span>Other <i style="--w:33%"></i>2</span></div></div>`,
+    tpipe: () => `<div class="ka ka-tc"><div class="ka-tch"><img src="assets/brand/sf_logo.png" alt=""><b>Renewals closing this month</b><span class="ka-live">4 open</span></div>
+      <table class="ka-tt"><tr><th>Account</th><th>Renewal</th><th>Close</th><th>Health</th></tr>
+      <tr><td>Brookhaven</td><td>Hilltop Program</td><td>Dec 22</td><td><b>At risk</b>: 2 critical cases</td></tr>
+      <tr><td>Marlow Springs</td><td>Meter upgrade</td><td>Dec 18</td><td>Past close date</td></tr>
+      <tr><td>Harbor Point</td><td>Service expansion</td><td>Dec 30</td><td>On track</td></tr>
+      <tr><td>Oconee Valley</td><td>Maintenance plan</td><td>Dec 31</td><td>On track</td></tr></table>
+      <p class="ka-note">Suggested: close out the Airport Road cases before Brookhaven&rsquo;s council meets.</p></div>`,
+    tupd: () => `<div class="ka ka-tc"><div class="ka-tch"><img src="assets/brand/sf_logo.png" alt=""><b>Hilltop Program renewal · $186K</b><span class="ka-live">Update ready</span></div>
+      <div class="ka-mv"><div><small>Next step now</small><b>Send proposal</b><em>Set Nov 18</em></div><span>→</span><div><small>Proposed</small><b>Send revised pricing by Fri Dec 11</b><em>Confirm the council date</em></div></div>
+      <div class="ka-acts"><button class="tm-btn pri" type="button" data-wb>Update next step</button><button class="tm-btn" type="button">Draft the email to Dana</button></div></div>`,
+    tcase: () => `<div class="ka ka-tc"><div class="ka-tch"><img src="assets/brand/sf_logo.png" alt=""><b>Critical cases on key accounts</b><span class="ka-live">Today</span></div>
+      <table class="ka-tt"><tr><th>Account</th><th>Case</th><th>Open</th><th>Owner</th></tr>
+      <tr><td>Brookhaven</td><td>Airport Road main break follow-up</td><td>2 days</td><td>Field team</td></tr>
+      <tr><td>Brookhaven</td><td>Airport Road billing adjustment</td><td>1 day</td><td><b>Unassigned</b></td></tr></table>
+      <p class="ka-note">Both tie to the Hilltop renewal. Assign the billing case today.</p></div>`,
   };
   const DASH = { 6: { v: [5, 7, 4, 6, 3, 4], l: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], avg: '2.6 days' }, 12: { v: [9, 8, 9, 7, 8, 6, 5, 7, 4, 6, 3, 4], l: ['Jan', '', 'Mar', '', 'May', '', 'Jul', '', 'Sep', '', 'Nov', ''], avg: '3.4 days' } };
   function dash(el) {
@@ -137,6 +152,19 @@
           sys: { sc: ['Totals your open pipeline and finds the 5 deals past their close date.', 'Getting pipeline numbers', ['salesforce.aggregate · open pipeline by stage → $10.5M', 'salesforce.query · past-due opportunities → 5 · $8.3M']], g: ['Saves the slide to your OneDrive so you can open it in PowerPoint.', 'Saving to OneDrive', ['graph.drive · PUT /me/drive/Pipeline review.pptx']] },
           rec: 47, chk: 15, outEx: 'Creates a real PowerPoint slide in your OneDrive.', ai: 'Your slide is ready in OneDrive. I kept it to one chart and three talking points.', art: 'slide', at: 'Pipeline review.pptx', refs: ['Salesforce: 47 opportunities', 'OneDrive: Pipeline review.pptx'] },
       ] },
+    teams: { surf: 'Microsoft Teams', conn: 'Sales Cloud in Teams', connEx: 'The <b>Salesforce app in Teams</b> brings records, alerts and updates into your channels and chats.', connLog: 'teams · Salesforce app (Sales Cloud in Teams) · adaptive card',
+      prompts: [
+        { chip: '@Salesforce which renewals close this month, and which are at risk?', out: 'Adaptive card', surfEx: 'You asked the Salesforce app in your team’s channel.',
+          sys: { sc: ['Reads renewals closing this month.', 'Reading renewals', ['salesforce.query · Opportunity WHERE Type = Renewal AND CloseDate = THIS_MONTH → 4']], svc: ['Checks open critical cases on those accounts.', 'Checking cases', ['salesforce.query · Case WHERE Priority = Critical AND Account IN (4) → 2']] },
+          rec: 6, chk: 9, outEx: 'Posts a card the whole team can see.', ai: 'Four renewals close this month. <b>Brookhaven</b> is at risk: two critical cases are still open.', art: 'tpipe' },
+        { chip: '@Salesforce Dana asked for revised pricing. Update the next step on the Hilltop renewal.', out: 'Adaptive card', surfEx: 'You asked in the team’s channel to change a record. It proposes first.',
+          sys: { sc: ['Finds the Hilltop renewal and its current next step.', 'Finding the renewal', ['salesforce.get · Opportunity: Hilltop Program Renewal · $186K · NextStep = “Send proposal”']] },
+          rec: 3, chk: 8, outEx: 'Posts the proposed change in a card, for you to confirm.', ai: 'Here’s the proposed update. Confirm it in the card.', art: 'tupd', inArt: true,
+          wb: WB('', '', 'sc', 'salesforce.update · Opportunity.NextStep = “Send revised pricing by Fri Dec 11” · confirmed by user', 'Updated in Salesforce: the renewal’s next step is set, and the team can see it.', '<b>Sales Cloud:</b> updates the next step on the renewal.') },
+        { chip: '@Salesforce any critical cases on our key accounts today?', out: 'Adaptive card', surfEx: 'You asked in a chat with the Salesforce app.',
+          sys: { svc: ['Reads open critical cases on accounts the team owns.', 'Reading cases', ['salesforce.query · Case WHERE Priority = Critical AND Account.Owner IN (team) → 2']] },
+          rec: 2, chk: 7, outEx: 'Posts a card with each case and owner.', ai: 'Two critical cases, both at <b>Brookhaven</b>. The billing case has no owner yet.', art: 'tcase' },
+      ] },
     slack: { surf: 'Slackbot', conn: 'Slack MCP client', connEx: '<b>Slack’s built-in MCP client</b> calls Salesforce tools directly. There’s no extra app to install.', connLog: 'mention · @Slackbot → Salesforce tools via MCP',
       prompts: [
         { chip: '@Slackbot where do we stand with Brookhaven, and what’s at risk?', out: 'Live Surface', surfEx: 'You mentioned @Slackbot in the account channel.',
@@ -151,7 +179,7 @@
           rec: 16, chk: 12, outEx: 'Creates a shared canvas, pinned to the channel.', ai: 'Here’s a draft account plan. Want me to turn the next steps into Salesforce tasks?', art: 'canvas',
           wb: WB('Create 3 follow-up tasks in Salesforce from these next steps?', 'Create tasks', 'sc', 'salesforce.create · 3 Tasks on Opportunity: Distribution Upgrade · confirmed by user', 'Created 3 tasks in Salesforce, each linked to the opportunity.', '<b>Sales Cloud:</b> creates the 3 tasks with owners and due dates.') },
       ] },
-    partner: { surf: 'AI assistant', conn: 'AIforce plugin', connEx: 'The <b>AIforce plugin</b> gives the assistant Salesforce skills and tools over MCP.', connLog: 'mcp · AIforce plugin · skills: renewal_brief, billing_check, qbr_deck, case_trends',
+    claude: { surf: 'Claude', conn: 'Salesforce in Claude', connEx: '<b>Salesforce in Claude</b> connects Claude to your Salesforce data and actions through the Salesforce MCP Server.', connLog: 'mcp · Salesforce MCP Server · tools: get, query, create, update',
       prompts: [
         { chip: 'Build a renewal one-pager for Hilltop, and check their billing.', title: 'Hilltop renewal one-pager', out: 'One-pager', surfEx: 'You asked for a client-ready document plus a billing check.',
           sys: { sc: ['Reads the Hilltop renewal opportunity and its 12-month quote.', 'Get opportunity', ['salesforce.get · Opportunity: Hilltop Program Renewal · $186K', 'salesforce.get · Quote · 12-month term']], d3: ['Reads 20 years of account history: 14 service events.', 'Get account timeline', ['data360.timeline · 20 years · 14 service events']], mu: ['Asks the billing system through MuleSoft: 2 open invoices, $42,150 past due.', 'Check billing', ['mulesoft.mcp · billing-api GET /invoices?account=brookhaven → 2 open · $42,150 past due']] },
@@ -191,6 +219,16 @@
       after: p => `<div class="c-refs"><small>${(p.refs || []).length} references</small>${(p.refs || []).map((r, i) => `<span><i>${i + 1}</i>${r}</span>`).join('')}</div><div class="c-acts">${ic('copy', 16)}${ic('thumb', 16)}<span class="flipv">${ic('thumb', 16)}</span><span class="c-word">${ic('doc', 15)} Edit in Word</span></div>`,
       wrap: h => `<div class="c-card">${h}</div>`,
     },
+    teams: {
+      shell: () => `<div class="ui ui-t"><aside class="t-rail">${['bell|Activity', 'msgs|Chat', 'grid|Teams', 'book|Calendar', 'plus|Apps'].map((x, i) => { const [ic2, l] = x.split('|'); return `<span class="t-ri ${i === 2 ? 'on' : ''}">${ic(ic2, 18)}<small>${l}</small></span>`; }).join('')}<span class="t-me">ED</span></aside>
+        <div class="ui-main"><header class="t-top"><div class="t-ch"><span class="t-tm">KA</span><div><b>Key Accounts Team</b><small>Renewals and service</small></div></div><nav class="t-tabs"><span class="on">Posts</span><span>Files</span><span>${SFL} Salesforce</span></nav></header>
+        <div class="cv-body"><div class="cv-msg t-m"><span class="t-av a1">PN</span><div><div class="t-nm"><b>Priya Nair</b><time>9:05 AM</time></div><div class="t-tx">Brookhaven&rsquo;s council meets next week. Let&rsquo;s make sure the renewal pricing is out before then.</div></div></div>
+          <div class="cv-msg t-m"><span class="t-av a2">MW</span><div><div class="t-nm"><b>Marcus Webb</b><time>9:12 AM</time></div><div class="t-tx">I&rsquo;ll check on the Airport Road cases with the field team.</div></div></div></div>
+        <div class="cv-foot"><div class="cv-chips"></div>${comp('t-comp', 'Start a post', ic('aa', 17) + ic('smile', 17) + ic('clip', 17) + ic('at', 17), '', ic('send', 16, 2))}<small class="cv-disc">Sales Cloud in Teams is in pilot.</small></div></div></div>`,
+      me: t => `<div class="cv-msg t-m"><span class="t-av ed">ED</span><div><div class="t-nm"><b>Eric Dalton</b><time>2:14 PM</time></div><div class="t-tx">${t.replace('@Salesforce', '<span class="t-ment">@Salesforce</span>')}</div></div></div>`,
+      ai: () => `<div class="cv-msg ai t-m"><span class="t-av sf">${SFL}</span><div class="t-c"><div class="t-nm"><b>Salesforce</b><span class="t-app">App</span><time>2:14 PM</time></div><div class="cv-work"></div><div class="cv-txt t-tx"></div><div class="cv-art"></div><div class="cv-after"></div></div></div>`,
+      after: () => '', wrap: h => h,
+    },
     slack: {
       shell: () => `<div class="ui ui-s"><aside class="s-rail"><span class="s-ws">B</span><span class="s-ri on">${ic('home', 19)}<small>Home</small></span><span class="s-ri">${ic('msgs', 19)}<small>DMs</small></span><span class="s-ri">${ic('bell', 19)}<small>Activity</small></span><span class="s-ri">${ic('dots', 19)}<small>More</small></span><span class="s-me">ED<i></i></span></aside>
         <div class="ui-main"><header class="s-top"><div class="s-ch"><b># brookhaven-account ${ic('down', 14, 2.4)}</b><span class="s-mem"><i>DW</i><i>ML</i><i>TB</i> 6</span></div><nav class="s-tabs"><span class="on">${ic('msgs', 14)} Messages</span><span>${ic('doc', 14)} Canvas</span><span>${ic('folder', 14)} Files</span><span>${ic('plus', 14)}</span></nav></header>
@@ -203,29 +241,30 @@
       ai: () => `<div class="cv-msg ai s-m"><span class="s-av sb"><img src="assets/logos/slack_color.svg" alt=""></span><div class="s-c"><div class="s-nm"><b>Slackbot</b><span class="s-app">APP</span><time>2:14 PM</time></div><div class="cv-work"></div><div class="cv-txt s-tx"></div><div class="cv-art"></div><div class="cv-after"></div></div></div>`,
       after: () => '', wrap: h => h,
     },
-    partner: {
-      shell: (tab) => `<div class="ui ui-p"><aside class="p-rail"><img src="assets/logos/partner_color.svg" alt="" class="p-lg">${ic('side', 19)}<span class="p-new">${ic('plus', 16, 2.4)}</span>${ic('msgs', 19)}${ic('folder', 19)}${ic('grid', 19)}<span class="p-me">ED</span></aside>
+    claude: {
+      shell: (tab) => `<div class="ui ui-p"><aside class="p-rail"><img src="assets/logos/claude.svg" alt="" class="p-lg">${ic('side', 19)}<span class="p-new">${ic('plus', 16, 2.4)}</span>${ic('msgs', 19)}${ic('folder', 19)}${ic('grid', 19)}<span class="p-me">ED</span></aside>
         <div class="ui-main"><header class="p-top"><b class="p-title">New chat</b>${ic('down', 14, 2.2)}<span class="p-sh">Share</span></header>
-        <div class="cv-body"><div class="cv-empty p-empty"><h3><img src="assets/logos/partner_color.svg" alt="">Good evening, Eric</h3></div></div>
+        <div class="cv-body"><div class="cv-empty p-empty"><h3><img src="assets/logos/claude.svg" alt="">Good evening, Eric</h3></div></div>
         <div class="cv-foot">${comp('p-comp', 'How can I help you today?', ic('plus', 18) + ic('sliders', 18) + `<span class="p-cn">${SFL} Salesforce</span>`, (tab.name ? `<span class="p-mdl">${tab.name} ${ic('down', 12, 2.4)}</span>` : ''), ic('up', 17, 2.6))}<div class="cv-chips"></div></div></div></div>`,
       me: t => `<div class="cv-msg me p-me-m"><span class="p-av">ED</span><div class="p-bub">${t}</div></div>`,
       ai: () => `<div class="cv-msg ai p-ai"><div class="cv-work"></div><div class="cv-txt"></div><div class="cv-art"></div><div class="cv-after"></div></div>`,
-      after: () => `<div class="p-end"><img src="assets/logos/partner_color.svg" alt=""><span class="p-acts">${ic('copy', 15)}${ic('thumb', 15)}<span class="flipv">${ic('thumb', 15)}</span>${ic('redo', 15)}</span></div>`,
+      after: () => `<div class="p-end"><img src="assets/logos/claude.svg" alt=""><span class="p-acts">${ic('copy', 15)}${ic('thumb', 15)}<span class="flipv">${ic('thumb', 15)}</span>${ic('redo', 15)}</span></div>`,
       wrap: (h, p) => `<div class="p-artc"><span class="p-ai-ic">${ic('doc', 18)}</span><div><b>${p.at}</b><small>${p.art === 'dash' ? 'Interactive artifact' : 'Document'} · Click to open</small></div></div><div class="p-prev">${h}</div>`,
     },
   };
 
   const DEFAULT_TABS = [
-    { id: 'chatgpt', name: 'ChatGPT', status: 'ga', statusLabel: 'Available now', logo: 'openai' },
-    { id: 'copilot', name: 'Microsoft Copilot', status: 'preview', statusLabel: 'Public preview', logo: 'microsoft' },
+    { id: 'copilot', name: 'Microsoft Copilot', status: 'beta', statusLabel: 'Beta', logo: 'microsoft' },
+    { id: 'teams', name: 'Microsoft Teams', status: 'pilot', statusLabel: 'Pilot', logo: 'microsoftteams' },
+    { id: 'claude', name: 'Claude', status: 'beta', statusLabel: 'Beta', logo: 'claude' },
+    { id: 'chatgpt', name: 'ChatGPT', status: 'beta', statusLabel: 'Beta', logo: 'openai' },
     { id: 'slack', name: 'Slack', status: 'ga', statusLabel: 'Generally available', logo: 'slack' },
-    { id: 'partner', name: '', status: 'beta', statusLabel: 'Beta', logo: 'partner_color' },
   ];
 
   async function mount(root) {
     let tabs = DEFAULT_TABS;
     try { const j = await fetch('data/assistants.json', { cache: 'no-cache' }).then(r => r.json()); tabs = DEFAULT_TABS.map(t => Object.assign({}, t, (j.assistants || []).find(a => a.id === t.id) || {})); } catch (e) { }
-    root.innerHTML = `<div class="tk-tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" type="button" data-a="${t.id}" class="${i ? '' : 'on'}" aria-label="${t.name || 'AI assistant'}"><img src="assets/logos/${t.logo}.svg" alt="" class="tk-ti ${t.logo === 'partner_color' ? 'color' : ''}">${t.name ? `<span>${t.name}</span>` : ''}<em class="badge ${t.status}">${t.statusLabel}</em></button>`).join('')}</div>
+    root.innerHTML = `<div class="tk-tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" type="button" data-a="${t.id}" class="${i ? '' : 'on'}" aria-label="${t.name || 'AI assistant'}"><img src="assets/logos/${t.logo}.svg" alt="" class="tk-ti ${t.logo === 'claude' ? 'color' : ''}">${t.name ? `<span>${t.name}</span>` : ''}<em class="badge ${t.status}">${t.statusLabel}</em></button>`).join('')}</div>
       <div class="tw"><div class="tw-l"><div class="tw-cap"><span class="kicker">Your view</span><span>Pick a prompt and watch it run.</span></div><div class="tk-ui"></div></div>
       <div class="tw-r"><div class="tw-cap"><span class="kicker">What’s happening underneath</span></div>
         <div class="ux"><div class="ux-h"><img src="assets/brand/sf_logo.png" alt=""><b>Behind the scenes</b><span class="ux-leg"><i class="rq"></i>Request<i class="wb"></i>Write-back</span><span class="ux-st">Idle</span></div>
@@ -234,7 +273,7 @@
         </div>
         <div class="ux-trace" aria-live="polite"></div>
         <div class="ux-stats"><div><small>Records read</small><b data-st="rec">0</b></div><div><small>Permission checks</small><b data-st="chk">0</b></div><div><small>Systems touched</small><b data-st="sys">0</b></div><div class="z"><small>Data kept by the model</small><b>0</b></div></div></div></div></div>
-      <p class="source mt16">Illustrative recreation using data from a Salesforce demo org; assistant interfaces are simulated and not affiliated with their makers. Availability: ChatGPTforce available now, Copilotforce public preview, Slack generally available, partner plugins in beta.</p>`;
+      <p class="source mt16">Illustrative recreation using data from a Salesforce demo org; assistant interfaces are simulated and not affiliated with their makers. Availability as of December 2026: Salesforce in Microsoft Copilot (Copilotforce) beta; Sales Cloud in Teams pilot; Salesforce in Claude beta; Salesforce in ChatGPT (ChatGPTforce) beta; Slack generally available.</p>`;
 
     const $ = s => root.querySelector(s), $$ = s => root.querySelectorAll(s);
     let run = 0, cur = null, tab = null;
@@ -307,6 +346,7 @@
         const msg = add(ui.ai()); const work = msg.querySelector('.cv-work'); work.className = 'cv-work on';
         const step = (t, last) => { work.querySelectorAll('.wk').forEach(x => x.classList.add('ok')); if (!t) return; const d = document.createElement('div'); d.className = 'wk'; d.innerHTML = `<span class="wk-i"><i class="wk-sp"></i>${ic('tick', 12, 3)}</span>${id === 'chatgpt' ? SFL : ''}<span class="wk-t">${t}</span>`; work.appendChild(d); scroll(); };
         if (id === 'slack') $('.s-typ').textContent = 'Slackbot is thinking…';
+        if (id === 'teams') $('.cv-disc').textContent = 'Salesforce is typing…';
         status('Working', 'run');
         // 2. pipeline
         const sysKeys = Object.keys(p.sys);
@@ -318,18 +358,19 @@
 
         light('surface'); explain('surface', p.surfEx); trace(`intent · “${p.chip.slice(0, 48)}${p.chip.length > 48 ? '…' : ''}”`); await W(1100);
         await hop('connector'); explain('connector', a.connEx); trace(a.connLog); step(id === 'chatgpt' ? 'Calling Salesforce' : id === 'copilot' ? 'Connecting to Salesforce' : id === 'slack' ? 'Using Salesforce tools' : 'Connect to Salesforce'); await W(1250);
-        await hop('identity'); explain('identity', 'Signs in as <b>Eric Dalton</b> (Sales User). Sharing rules and field-level security apply, so it sees only what Eric can see.'); trace('auth · OAuth session as eric.dalton · profile: Sales User'); trace('sharing · record access + field-level security enforced'); bump('chk', Math.round(p.chk * .5)); step(id === 'partner' ? 'Authenticate as Eric Dalton' : 'Signing in as Eric Dalton'); await W(1300);
+        await hop('identity'); explain('identity', 'Signs in as <b>Eric Dalton</b> (Sales User). Sharing rules and field-level security apply, so it sees only what Eric can see.'); trace('auth · OAuth session as eric.dalton · profile: Sales User'); trace('sharing · record access + field-level security enforced'); bump('chk', Math.round(p.chk * .5)); step(id === 'claude' ? 'Authenticate as Eric Dalton' : 'Signing in as Eric Dalton'); await W(1300);
         await hop('systems');
         for (const k of sysKeys) { const c = root.querySelector(`.sysc[data-k="${k}"]`); root.querySelectorAll('.sysc.on').forEach(x => x.classList.replace('on', 'ok')); c.classList.add('on');
           explain('systems', `<b>${SYS[k][0]}:</b> ${p.sys[k][0]}`); step(p.sys[k][1]); for (const l of p.sys[k][2]) { trace(l); await W(300); }
           bump('rec', Math.round(p.rec * (sysKeys.indexOf(k) + 1) / sysKeys.length)); bump('sys', sysKeys.indexOf(k) + 1); await W(900); }
         root.querySelectorAll('.sysc.on').forEach(x => x.classList.replace('on', 'ok'));
-        await hop('trust'); explain('trust', `Grounds the answer in those <b>${p.rec} records</b>, masks sensitive fields and screens for toxicity. <b>Zero data retention</b>: the model keeps nothing.`); trace(`trust · grounded on ${p.rec} records · masking + toxicity check passed`); trace('model · zero data retention', 'ok'); bump('chk', p.chk); step(id === 'partner' ? 'Ground response' : 'Grounding the answer'); await W(1350);
+        await hop('trust'); explain('trust', `Grounds the answer in those <b>${p.rec} records</b>, masks sensitive fields and screens for toxicity. <b>Zero data retention</b>: the model keeps nothing.`); trace(`trust · grounded on ${p.rec} records · masking + toxicity check passed`); trace('model · zero data retention', 'ok'); bump('chk', p.chk); step(id === 'claude' ? 'Ground response' : 'Grounding the answer'); await W(1350);
         await hop('output'); explain('output', p.outEx + ' <span class="ux-back">← in your view</span>'); trace(`render · ${p.out.toLowerCase()} → ${a.surf}`); step('');
         // 3. answer in the UI
-        work.classList.add('fin'); if (id === 'copilot' || id === 'partner') { const n = work.querySelectorAll('.wk').length; work.insertAdjacentHTML('afterbegin', `<button type="button" class="wk-sum">${ic('tick', 13, 3)}<span>${id === 'copilot' ? 'Completed ' + n + ' steps' : 'Used ' + n + ' Salesforce tools'}</span>${ic('down', 13, 2.4)}</button>`); work.classList.add('col'); work.querySelector('.wk-sum').onclick = () => work.classList.toggle('open'); }
+        work.classList.add('fin'); if (id === 'copilot' || id === 'claude') { const n = work.querySelectorAll('.wk').length; work.insertAdjacentHTML('afterbegin', `<button type="button" class="wk-sum">${ic('tick', 13, 3)}<span>${id === 'copilot' ? 'Completed ' + n + ' steps' : 'Used ' + n + ' Salesforce tools'}</span>${ic('down', 13, 2.4)}</button>`); work.classList.add('col'); work.querySelector('.wk-sum').onclick = () => work.classList.toggle('open'); }
         if (id === 'chatgpt') work.innerHTML = `<div class="wk ok g-used">${SFL}<span>Used Salesforce</span>${ic('down', 13, 2.4)}</div>`;
         if (id === 'slack') $('.s-typ').textContent = '';
+        if (id === 'teams') $('.cv-disc').textContent = 'Sales Cloud in Teams is in pilot.';
         const tx = msg.querySelector('.cv-txt'), words = md(p.ai).split(/(\s+)/); let acc = '';
         for (let k = 0; k < words.length; k++) { acc += words[k]; if (k % 2 === 0) { tx.innerHTML = acc; scroll(); await W(28); } } tx.innerHTML = md(p.ai);
         const artBox = msg.querySelector('.cv-art'); artBox.innerHTML = ui.wrap(ART[p.art](), p); artBox.classList.add('in'); scroll();
@@ -358,7 +399,7 @@
       } catch (e) { if (e !== STOP) console.error(e); }
     }
     function confirmCard(id, wb) {
-      const t = { chatgpt: ['Salesforce', 'Confirm', 'Cancel'], copilot: ['Salesforce agent', wb.btn, 'Not now'], slack: ['', wb.btn, 'Not now'], partner: ['Salesforce · requires approval', wb.btn, 'Not now'] }[id];
+      const t = { chatgpt: ['Salesforce', 'Confirm', 'Cancel'], copilot: ['Salesforce agent', wb.btn, 'Not now'], slack: ['', wb.btn, 'Not now'], teams: ['Salesforce', wb.btn, 'Not now'], claude: ['Salesforce · requires approval', wb.btn, 'Not now'] }[id];
       return `<div class="cv-msg cv-confirm cf-${id}"><div class="cf-h">${SFL}<b>${t[0] || 'Update Salesforce?'}</b></div><p>${wb.ask}</p><div class="cf-b"><button type="button" class="cf-ok" data-ok>${t[1]}</button><button type="button" class="cf-no" data-no>${t[2]}</button></div></div>`;
     }
     const okMsg = (id, t) => `<div class="cv-msg cv-saved sv-${id}"><span>${ic('tick', 13, 3)}</span>${t}</div>`;

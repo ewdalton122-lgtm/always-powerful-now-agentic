@@ -80,6 +80,10 @@
       const log = $('.fl-log', st); let k = 0;
       for (const s of $$('.fl-s', st)) { if (!run.live) return; s.classList.add('on'); into(s); const l = document.createElement('code'); l.textContent = `${String(9 + Math.floor(k / 2)).padStart(2, '0')}:${String(10 + k * 7).padStart(2, '0')}  ${s.querySelector('b').textContent.toLowerCase()} · ok`; log.appendChild(l); k++; await wait(1200); }
     },
+    async info(st, d) {
+      st.innerHTML = `<div class="dm dm-info"><div class="dm-bar"><span class="dm-dot"></span>${esc(d.title)}</div><ul>${d.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        <p class="dm-note">${esc(d.note)}</p><div class="dm-links">${d.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} &#8599;</a>`).join('')}</div></div>`;
+    },
     async rekey(st, d, run) {
       st.innerHTML = `<div class="dm dm-rk"><div class="dm-bar"><span class="dm-dot"></span>${esc(d.title)}</div><div class="rk-two">
         <div class="rk-src"><span>Salesforce</span>${d.fields.map(([l, v]) => `<p><small>${esc(l)}</small><b>${esc(v)}</b></p>`).join('')}</div>
@@ -97,27 +101,28 @@
 
   /* ---------- page ---------- */
   function cardHTML(a) {
-    return `<div class="agc" data-id="${a.id}" data-job="${a.job}" id="${a.id}" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(a.name)}, ${esc(a.role)}. ${esc(a.flip)}">
+    return `<div class="agc" data-id="${a.id}" data-job="${a.job}" id="${a.id}" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(a.name)}, ${esc(a.fn)}. ${esc(a.flip)}">
       <div class="agc-in">
         <div class="agc-front" style="--c:${a.color};--a:${a.accent}">
           <div class="agc-face">${face(a)}</div>
           <span class="badge ${a.status}">${esc(a.statusLabel)}</span>
-          <h3>${esc(a.name)}</h3><span class="agc-role">${esc(a.role)}</span>
+          <h3>${esc(a.name)},<span class="agc-role">${esc(a.fn)}</span></h3>${a.plug ? `<span class="agc-plug">${esc(a.plug)}</span>` : ''}
           <p>${esc(a.line)}</p>
           <div class="agc-proof"><span>Proof</span>${esc(a.metric)}</div>
           <span class="agc-go">${esc(a.flip)} &#8635;</span>
         </div>
         <div class="agc-back" style="--c:${a.color};--a:${a.accent}">
-          <div class="agc-bh">${face(a, 34)}<b>${esc(a.name)}</b><span>${esc(a.role)}</span><button type="button" class="agc-x" aria-label="Flip back">&#8635;</button></div>
+          <div class="agc-bh">${face(a, 34)}<b>${esc(a.name)},</b><span>${esc(a.fn)}</span><button type="button" class="agc-x" aria-label="Flip back">&#8635;</button></div>
           <div class="agc-stage"></div>
           <div class="agc-facts"><p><span>Proof</span>${esc(a.metric)}</p><p><span>Works with</span>${esc(a.works)}</p></div>
-          <div class="agc-foot"><button type="button" class="agc-re">Replay</button><span>Illustrative demo · <a href="${a.src[0][1]}" target="_blank" rel="noopener">Source</a></span></div>
+          <div class="agc-foot">${a.demo.type === 'info' ? '<span></span>' : '<button type="button" class="agc-re">Replay</button>'}<span>${a.demo.type === 'info' ? 'In pilot' : 'Illustrative demo'} · <a href="${a.src[0][1]}" target="_blank" rel="noopener">Source</a></span></div>
         </div>
       </div></div>`;
   }
   function mountPage(root, D) {
     root.innerHTML = `<div class="agf" role="tablist">${D.jobs.map(([k, n], i) => `<button type="button" data-job="${k}" class="${i ? '' : 'on'}">${esc(n)}</button>`).join('')}</div>
-      <div class="agg">${D.agents.map(cardHTML).join('')}</div>`;
+      <div class="agg">${D.agents.map(cardHTML).join('')}</div>
+      ${D.platform ? `<div class="agp"><span class="kicker">Also on the platform</span><div class="agp-g">${D.platform.map(t => `<a class="agp-t" href="${t.href}"><span class="badge ${t.status}">${esc(t.statusLabel)}</span><b>${esc(t.name)}</b><p>${esc(t.desc)}</p><small>${esc(t.detail)}</small><em>${esc(t.cta)} &rarr;</em></a>`).join('')}</div></div>` : ''}`;
     const runs = new Map();
     const start = card => {
       const a = D.agents.find(x => x.id === card.dataset.id); const prev = runs.get(card); if (prev) prev.live = false;
@@ -144,7 +149,7 @@
     if (t) setTimeout(() => { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); flip(t, true); }, 400);
   }
   function mountTeaser(root, D) {
-    root.innerHTML = `<div class="agt">${D.agents.map(a => `<a class="agt-a" href="agents.html#${a.id}" style="--c:${a.color}">${face(a, 76)}<b>${esc(a.name)}</b><small>${esc(a.role)}</small></a>`).join('')}</div>`;
+    root.innerHTML = `<div class="agt">${D.agents.map(a => `<a class="agt-a" href="agents.html#${a.id}" style="--c:${a.color}">${face(a, 76)}<b>${esc(a.name)}</b><small>${esc(a.fn)}</small></a>`).join('')}</div>`;
   }
   document.addEventListener('DOMContentLoaded', async () => {
     const roots = $$('[data-agents]'); if (!roots.length) return;

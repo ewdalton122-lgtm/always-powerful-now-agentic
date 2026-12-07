@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setup: 'Day-2 changes (new fields, stages, rules) happen by asking, with approvals and an audit trail, so a small team can run Salesforce.',
     adoption: 'People update Salesforce by voice, in Slack or ChatGPT, or let Coworker plan their week, so adoption stops being a battle.',
     reporting: 'Leaders ask questions in plain language and get ranked, sourced answers, with Tableau Next for governed analytics.',
-    build: 'Job-ready agents like Fin and Piper, plus Agent Optimizer, shrink months-long projects to weeks.',
+    build: 'Job-ready agents like Fin, your customer agent, and Piper, your inbound pipe gen agent, plus Agent Optimizer, shrink months-long projects to weeks.',
     data: 'Data 360 unifies your systems with Zero Copy, and Bridget reaches the legacy apps that have no API.',
     trust: 'Permissions travel with every surface, answers are grounded, changes are approved and every AI action is logged.'
   };

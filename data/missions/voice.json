@@ -34,7 +34,7 @@
    },
    {
     "name": "Voice updates via ChatGPTforce",
-    "status": "ga"
+    "status": "beta"
    },
    {
     "name": "Voice in Slackbot",
