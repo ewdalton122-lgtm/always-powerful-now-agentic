@@ -1,29 +1,31 @@
-/* Home theme tabs: one theme visible at a time, deep links (#theme-<id> and legacy section anchors), keyboard support. */
+/* Home tour: the numbered steps in the site bar show one theme at a time. Deep links (#theme-<id> and legacy section anchors), Back/Next, arrow keys. */
 (function () {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const LEGACY = { film: 'story', pillars: 'story', 'now-easier': 'compare', compare: 'compare', architecture: 'architecture', 'talk-to-it': 'anywhere', voice: 'anywhere',
-    agents: 'agents', build: 'build', included: 'proof', proof: 'proof', missions: 'try', start: 'try' };
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const LEGACY = { film: 'story', pillars: 'story', 'now-easier': 'compare', compare: 'compare', architecture: 'architecture', build: 'architecture',
+    'talk-to-it': 'anywhere', voice: 'anywhere', agents: 'agents', included: 'proof', proof: 'proof', missions: 'try', start: 'try' };
+  const RENAMED = { build: 'architecture' };
   document.addEventListener('DOMContentLoaded', () => {
-    const bar = $('#themes'); if (!bar) return;
-    const tabs = $$('.th-tab', bar), panels = $$('.th-panel');
+    const panels = $$('.th-panel'); if (!panels.length) return;
+    const steps = $$('.journey [data-step]'), prog = document.querySelector('.j-prog span');
+    const navH = () => parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68;
     function show(id, scroll) {
+      id = RENAMED[id] || id;
       const p = panels.find(x => x.dataset.theme === id); if (!p) return;
-      tabs.forEach(t => { const on = t.dataset.theme === id; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
       panels.forEach(x => x.hidden = x !== p);
-      const tab = tabs.find(t => t.dataset.theme === id); if (tab) tab.scrollIntoView({ block: 'nearest', inline: 'center' });
+      const i = panels.indexOf(p);
+      steps.forEach(a => { const on = a.dataset.step === id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+      if (prog) prog.style.width = ((i + 1) / panels.length * 100) + '%';
+      if (window.Tour) Tour.mark(id);
+      const cur = steps.find(a => a.dataset.step === id); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
       history.replaceState(null, '', '#theme-' + id);
       requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-      if (scroll) {
-        const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68;
-        const top = bar.getBoundingClientRect().top + scrollY - navH;
-        if (Math.abs(scrollY - top) > 4) scrollTo({ top, behavior: 'smooth' });
-      }
+      if (scroll) { const top = p.getBoundingClientRect().top + scrollY - navH(); if (Math.abs(scrollY - top) > 4) scrollTo({ top, behavior: 'smooth' }); }
     }
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(t.dataset.theme, true));
-      t.addEventListener('keydown', e => {
+    steps.forEach((a, i) => {
+      a.addEventListener('click', e => { e.preventDefault(); show(a.dataset.step, true); });
+      a.addEventListener('keydown', e => {
         const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
-        e.preventDefault(); const n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); show(n.dataset.theme, false);
+        e.preventDefault(); const n = steps[(i + k + steps.length) % steps.length]; n.focus(); show(n.dataset.step, false);
       });
     });
     $$('[data-theme-next]').forEach(b => b.addEventListener('click', () => show(b.dataset.themeNext, true)));
@@ -31,11 +33,11 @@
     const fromHash = h => { h = (h || '').replace(/^#/, ''); if (!h) return null; if (h.startsWith('theme-')) return h.slice(6); return LEGACY[h] || null; };
     addEventListener('hashchange', () => { const id = fromHash(location.hash); if (id) show(id, true); });
     document.addEventListener('click', e => {
-      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const a = e.target.closest('a[href^="#"]'); if (!a || a.closest('.journey')) return;
       const id = fromHash(a.getAttribute('href')); if (id) { e.preventDefault(); show(id, true); }
     });
     const initial = fromHash(location.hash);
-    show(initial || tabs[0].dataset.theme, false);
+    show(initial || panels[0].dataset.theme, false);
     if (initial) setTimeout(() => show(initial, true), 300);
   });
 })();
