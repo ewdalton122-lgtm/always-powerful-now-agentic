@@ -264,7 +264,7 @@
   async function mount(root) {
     let tabs = DEFAULT_TABS;
     try { const j = await fetch('data/assistants.json', { cache: 'no-cache' }).then(r => r.json()); tabs = DEFAULT_TABS.map(t => Object.assign({}, t, (j.assistants || []).find(a => a.id === t.id) || {})); } catch (e) { }
-    root.innerHTML = `<div class="tk-tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" type="button" data-a="${t.id}" class="${i ? '' : 'on'}" aria-label="${t.name || 'AI assistant'}"><img src="assets/logos/${t.logo}.svg" alt="" class="tk-ti ${t.logo === 'claude' ? 'color' : ''}">${t.name ? `<span>${t.name}</span>` : ''}<em class="badge ${t.status}">${t.statusLabel}</em></button>`).join('')}</div>
+    root.innerHTML = `<div class="tk-tabs" role="tablist">${tabs.map((t, i) => `<button role="tab" type="button" data-a="${t.id}" class="${i ? '' : 'on'}" aria-label="${t.name || 'AI assistant'}"><img src="assets/logos/${t.logo}.svg" alt="" class="tk-ti ${t.logo === 'claude' ? 'color' : ''}">${t.name ? `<span>${t.name}</span>` : ''}</button>`).join('')}</div>
       <div class="tw"><div class="tw-l"><div class="tw-cap"><span class="kicker">Your view</span><span>Pick a prompt and watch it run.</span></div><div class="tk-ui"></div></div>
       <div class="tw-r"><div class="tw-cap"><span class="kicker">What’s happening underneath</span></div>
         <div class="ux"><div class="ux-h"><img src="assets/brand/sf_logo.png" alt=""><b>Behind the scenes</b><span class="ux-leg"><i class="rq"></i>Request<i class="wb"></i>Write-back</span><span class="ux-st">Idle</span></div>
