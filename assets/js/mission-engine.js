@@ -171,7 +171,7 @@
         <div class="m-res-cmp mt24"><span class="kicker">Compare again</span>${cmpHTML(M.cmp, 'small')}</div>
         <div class="row mt32 m-res-cta">
           <a class="btn btn-glow" href="mission.html?id=${nextId}">Next mission: ${nextMeta.title} &rarr;</a>
-          <a class="btn btn-ghost" href="contact.html">Book time with us</a>
+          <a class="btn btn-ghost" href="contact.html">Talk to your Salesforce team</a>
           <button class="btn btn-ghost m-replay" type="button">Replay</button></div>
         ${src ? `<p class="source mt24">Sources: ${src}</p>` : ''}
         <p class="source">${M.kind ? 'Interactive recreation with fictional data; not a live product screen.' : 'Screens captured in a Salesforce demo org; data is fictional. Steps are condensed for this walkthrough.'}</p></div>`;

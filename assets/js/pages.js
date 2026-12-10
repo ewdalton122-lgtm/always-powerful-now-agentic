@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('q-restart').onclick = () => { i = 0; Object.keys(A).forEach(k => delete A[k]); quiz.querySelectorAll('.q-opt').forEach(x => x.classList.remove('on')); document.getElementById('plan').classList.remove('on'); quiz.style.display = ''; sync(); };
   sync();
 
-  const FIRM = { legal: 'legal services', accounting: 'accounting and tax', staffing: 'staffing and recruiting', consulting: 'consulting and advisory', realestate: 'real estate services', wellness: 'wellness and personal services' };
+  const FIRM = { legal: 'legal services', accounting: 'accounting and tax', staffing: 'staffing and recruiting', consulting: 'consulting and advisory', realestate: 'real estate services', wellness: 'wellness and personal services', construction: 'construction and subcontracting', homeservices: 'home services' };
   const ROLE = { leader: 'firm leader', admin: 'systems and operations admin', field: 'client-facing professional on the move', ops: 'operations and client service lead' };
   const BY_PAIN = { setup: ['setup', 'agent'], adoption: ['coworker', 'voice'], reporting: ['insights', 'data'], build: ['jobready', 'agent'], data: ['data', 'bridget'], trust: ['setup', 'jobready'] };
   const BY_ROLE = { leader: 'insights', admin: 'setup', field: 'voice', ops: 'jobready' };
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     data: 'Data 360 unifies your systems with Zero Copy, and Bridget reaches the legacy apps that have no API.',
     trust: 'Permissions travel with every surface, answers are grounded, changes are approved and every AI action is logged.'
   };
-  const WHERE = { slack: 'Slackforce brings Salesforce into the Slack channels you already live in.', microsoft: 'Copilotforce (public preview) and Sales Cloud in Teams (pilot) bring Salesforce into Microsoft 365.', chatgpt: 'ChatGPTforce brings your Salesforce data, skills and voice updates into ChatGPT, available now.', phone: 'Field Voice in the Salesforce mobile app briefs your people before visits and captures notes after.' };
+  const WHERE = { slack: 'Slackforce brings Salesforce into the Slack channels you already live in.', microsoft: 'Copilotforce (beta) and Sales Cloud in Teams (pilot) bring Salesforce into Microsoft 365.', chatgpt: 'ChatGPTforce (beta) brings your Salesforce data, skills and voice updates into ChatGPT.', phone: 'Field Voice in the Salesforce mobile app briefs your people before visits and captures notes after.' };
   const QS = {
     setup: 'Can you show Setup with Agentforce making a change we requested last quarter, live?',
     adoption: 'What would our team do in Slack, ChatGPT or by voice instead of logging in?',

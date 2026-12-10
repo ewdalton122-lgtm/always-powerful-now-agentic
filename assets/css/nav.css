@@ -56,3 +56,8 @@
 @media (max-width:860px){.journey{justify-content:flex-start}.journey a:not(.on) .jl{display:none}.journey a:not(.on){padding:5px}.ex-grid{grid-template-columns:1fr 1fr}.ex-btn{padding:8px 12px}}
 @media (max-width:520px){.ex-grid{grid-template-columns:1fr}.ex-panel{position:fixed;left:16px;right:16px;width:auto;top:calc(var(--nav-h) + 6px);max-height:calc(100vh - var(--nav-h) - 24px);overflow:auto}.nav .brand img{height:28px}.journey a.on .jl{max-width:110px;overflow:hidden;text-overflow:ellipsis}}
 @media print{.journey,.explore,.j-prog{display:none!important}}
+
+/* maker's mark: quiet, at the very bottom */
+.footer .maker{display:flex;align-items:center;gap:7px;margin:18px 0 0;font-size:11.5px;letter-spacing:.01em;color:rgba(156,184,218,.45)}
+.footer .maker img{width:16px;height:16px;border-radius:50%;object-fit:cover;opacity:.7;filter:saturate(.6)}
+.footer .maker:hover{color:rgba(156,184,218,.8)}.footer .maker:hover img{opacity:1;filter:none}
